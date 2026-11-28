@@ -43,14 +43,14 @@
 
 ## Fase 4 — REST API (Commit 4)
 
-- [ ] Buat `app/api/dokumen/route.ts` (GET list + POST create)
-- [ ] Buat `app/api/dokumen/ringkasan/route.ts` (Map per status)
-- [ ] Buat `app/api/dokumen/[id]/route.ts` (GET one + PUT + DELETE)
-- [ ] Buat `app/api/jenis-dokumen/route.ts` (GET + POST jenis custom)
-- [ ] Format JSON: sukses `{ success: true, data }`, error `{ success: false, error: { code, message } }`
-- [ ] Implementasi hybrid: preview dihitung lewat subclass, manual divalidasi lewat subclass
-- [ ] Uji dengan curl/Postman: POST SIM valid → 201, POST Paspor 7 tahun → 400, GET 999 → 404
-- [ ] Commit 4: `feat: REST API CRUD dokumen + jenis custom + validasi + hitung status + ringkasan`
+- [x] Buat `app/api/dokumen/route.ts` (GET list + POST create)
+- [x] Buat `app/api/dokumen/ringkasan/route.ts` (Map per status)
+- [x] Buat `app/api/dokumen/[id]/route.ts` (GET one + PUT + DELETE)
+- [x] Buat `app/api/jenis-dokumen/route.ts` (GET + POST jenis custom)
+- [x] Format JSON: sukses `{ success: true, data }`, error `{ success: false, error: { code, message } }`
+- [x] Implementasi hybrid: preview dihitung lewat subclass, manual divalidasi lewat subclass
+- [x] Uji dengan curl/Postman: POST SIM valid → 201, POST Paspor 7 tahun → 400, GET 999 → 404
+- [x] Commit 4: `feat: REST API dokumen dan jenis-dokumen`
 
 ## Fase 5 — Error handling + search/filter/sorting (Commit 5)
 
@@ -123,7 +123,7 @@
 | Fase 1 Init | Selesai (Commit 1 sudah di-push ke GitHub) |
 | Fase 2 Prisma + seeder | Selesai (Commit 2: schema, migrasi init, dan seeder data fiktif terverifikasi) |
 | Fase 3 OOP | Selesai (Commit 3: abstract Dokumen, 5 subclass, factory, dan 8 unit test lolos) |
-| Fase 4 API | Belum mulai |
+| Fase 4 API | Selesai (Commit 4: CRUD dokumen, ringkasan Map, jenis custom, dan verifikasi endpoint lolos) |
 | Fase 5 Error + search | Belum mulai |
 | Fase 6 UI | Belum mulai |
 | Fase 7 Docker | Belum mulai |
