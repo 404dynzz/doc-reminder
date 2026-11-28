@@ -1,0 +1,133 @@
+# TASK.md — DocReminder
+
+> Daftar kerja DocReminder, dari repo kosong sampai pengumpulan. Kerjakan berurutan, satu commit per tugas. Centang `[x]` setelah tugas selesai dan teruji, bukan setelah kode ditulis saja.
+
+**Proyek:** DocReminder — Pengingat Masa Berlaku KTP, SIM, STNK, dan Paspor
+**Repo:** `doc-reminder` (GitHub publik)
+**PRD:** `DocReminder_PRD.md` v1.1
+**Desain:** `design.md` buatan Aldino sendiri (belum ada — Aldino membuatnya sendiri, 28 Nov 2026; file `DESIGN.md` di workspace hanya draf asisten, bukan acuan final)
+**Aturan agent:** `AGENTS.md`
+
+## Fase 0 — Persiapan
+
+- [ ] Buat repo publik `doc-reminder` di GitHub
+- [ ] Isi kelas di README (kelas Aldino)
+- [x] Pastikan Node.js 20 dan Docker terinstall di lokal
+- [ ] Salin PRD, Starter Pack, AGENTS.md, TASK.md ke repo (atau link dari repo ke file ini). Jangan salin `DESIGN.md` sebagai acuan final — itu draf asisten; `design.md` Aldino disalin kalau sudah jadi.
+
+## Fase 1 — Init (Commit 1)
+
+- [x] `npx create-next-app@latest doc-reminder --typescript --tailwind --app`
+- [x] Buat `.gitignore` (node_modules, .env, .next)
+- [x] Buat `.env.example` (DATABASE_URL tanpa password asli)
+- [x] Buat README awal: nama, deskripsi, cara jalan lokal
+- [x] Commit 1: `init: proyek Next.js + TypeScript + Tailwind`
+- [ ] Push ke GitHub, pastikan repo publik dan commit terlihat
+
+## Fase 2 — Prisma schema + seeder (Commit 2)
+
+- [ ] Install Prisma: `npm install prisma @prisma/client`
+- [ ] Buat `prisma/schema.prisma` sesuai PRD §8 (tabel `jenis_dokumen` dan `dokumen`)
+- [ ] Buat `prisma/seed.ts` dengan 4 jenis bawaan + 5 dokumen fiktif (§16 PRD)
+- [ ] Verifikasi sisa hari seed per 28 Nov 2026: SIM 12 hari, STNK -180 hari, Paspor 478 hari, TOEFL 260 hari
+- [ ] Jalankan `npx prisma migrate dev --name init` dan `npx prisma db seed` di lokal, pastikan tabel terisi
+- [ ] Commit 2: `feat: Prisma schema dokumen + jenis_dokumen + seeder data fiktif`
+
+## Fase 3 — OOP (Commit 3)
+
+- [ ] Buat `src/lib/dokumen/Dokumen.ts` (abstract, method `hitungSisaHari`, `tentukanStatus`, `hitungTanggalHabis`, `validasiTanggalHabis`)
+- [ ] Buat `KtpDokumen.ts` (null), `SimDokumen.ts` (+5 thn), `StnkDokumen.ts` (+5 thn), `PasporDokumen.ts` (+5/10 thn), `DokumenUmum.ts` (+masa berlaku jenis)
+- [ ] Buat `src/lib/dokumen/factory.ts` (`createDokumen()`)
+- [ ] Uji manual di Node: KTP → null + Seumur Hidup, SIM 2021-12-10 → 2026-12-10, Paspor 7 tahun → ditolak validasi
+- [ ] Commit 3: `feat: class Dokumen dan subkelas KTP/SIM/STNK/Paspor/DokumenUmum (OOP) + factory`
+
+## Fase 4 — REST API (Commit 4)
+
+- [ ] Buat `app/api/dokumen/route.ts` (GET list + POST create)
+- [ ] Buat `app/api/dokumen/ringkasan/route.ts` (Map per status)
+- [ ] Buat `app/api/dokumen/[id]/route.ts` (GET one + PUT + DELETE)
+- [ ] Buat `app/api/jenis-dokumen/route.ts` (GET + POST jenis custom)
+- [ ] Format JSON: sukses `{ success: true, data }`, error `{ success: false, error: { code, message } }`
+- [ ] Implementasi hybrid: preview dihitung lewat subclass, manual divalidasi lewat subclass
+- [ ] Uji dengan curl/Postman: POST SIM valid → 201, POST Paspor 7 tahun → 400, GET 999 → 404
+- [ ] Commit 4: `feat: REST API CRUD dokumen + jenis custom + validasi + hitung status + ringkasan`
+
+## Fase 5 — Error handling + search/filter/sorting (Commit 5)
+
+- [ ] Bungkus semua Route Handler dengan try-catch, kembalikan 500 JSON saat database mati
+- [ ] Implementasi query `?search=&status=&jenis=&page=&limit=` di GET `/api/dokumen`
+- [ ] Sorting Segera Habis dari sisa hari terkecil
+- [ ] Uji TC-03 sampai TC-08 (lihat PRD §17)
+- [ ] Uji 500: `docker compose stop db` lalu GET, pastikan 500 dan tidak crash, lalu `docker compose start db`
+- [ ] Commit 5: `feat: error handling try-catch (400/404/500) + search/filter/sorting`
+
+## Fase 6 — Halaman utama (Commit 6)
+
+- [ ] Buat `app/page.tsx` dashboard sesuai `design.md` buatan Aldino (kalau sudah jadi; sementara pakai PRD §11)
+- [ ] 5 kartu statistik dari `GET /api/dokumen/ringkasan`
+- [ ] Tabel dokumen dengan badge jenis, sisa hari, status, aksi Ubah/Hapus
+- [ ] Form tambah/ubah hybrid sesuai PRD §11.5 (preview + checkbox manual)
+- [ ] Form tambah jenis custom
+- [ ] Filter status, filter jenis, search box
+- [ ] Uji TC-01, TC-09 sampai TC-12 di browser
+- [ ] Commit 6: `feat: halaman utama Next.js (dashboard, tabel, form hybrid)`
+
+## Fase 7 — Docker (Commit 7)
+
+- [ ] Buat `Dockerfile` multi-stage Node 20-alpine (lihat PRD §14.1)
+- [ ] Buat `docker-compose.yml` app + db postgres:16-alpine, healthcheck, volume `pgdata` (lihat PRD §14.2)
+- [ ] Uji `docker build -t doc-reminder .` tanpa error
+- [ ] Uji `docker compose up --build` tanpa error, buka `http://localhost:3000` dan `/api/dokumen`
+- [ ] Uji migrasi dan seeder di dalam Docker
+- [ ] Update README final: cara jalan Docker, link repo, tempat link video
+- [ ] Commit 7: `chore: Dockerfile + docker-compose.yml (app + PostgreSQL) + README final`
+
+## Fase 8 — Pengujian akhir (sebelum video)
+
+- [ ] Jalankan semua TC-01 sampai TC-13 di PRD §17, catat hasilnya
+- [ ] Pastikan 4 status bawaan tampil sekaligus di dashboard
+- [ ] Pastikan tidak ada data asli di repo, seed, atau screenshot
+- [ ] Pastikan `docker compose up --build` jalan dari kondisi bersih (setelah `docker compose down` tanpa `-v`)
+
+## Fase 9 — Video (Commit 8 setelah upload)
+
+- [ ] Rekam video 10–15 menit (rencana 13 menit, lihat PRD §18), min 720p
+- [ ] Struktur: 0:00–1:00 pembukaan, 1:00–5:30 kode & GitHub, 5:30–9:00 arsitektur & error, 9:00–12:30 Docker, 12:30–13:00 penutup
+- [ ] Demo di video: 400, 404, 500, tambah jenis custom, tambah dokumen hybrid
+- [ ] Upload ke Google Drive pribadi, akses "Siapa saja yang memiliki link — Viewer"
+- [ ] Tempel link video ke README
+- [ ] Commit 8: `docs: tautan video tutorial`
+
+## Fase 10 — Animasi (Opsional, Commit 9, TERAKHIR)
+
+> Hanya dikerjakan setelah Fase 1–9 selesai dan Docker terbukti jalan. Bukan fitur inti. Kalau tidak dikunci Aldino, lewati fase ini.
+
+- [ ] Install `motion` (dan `lenis` opsional)
+- [ ] Buat `src/components/AnimatedCard.tsx` (kartu masuk + hover)
+- [ ] Animasi tabel fade in dan tombol hover, jangan berlebihan
+- [ ] Uji `npm run build` dan `docker compose up --build` tetap jalan tanpa error
+- [ ] Commit 9: `feat: animasi Motion untuk kartu dan hover (polish UI)`
+
+## Fase 11 — Pengumpulan
+
+- [ ] Buat dokumen pengumpulan PDF atau README: identitas, link repo GitHub, link video Drive
+- [ ] Identitas: Aldino Julianto, NIM 2371020125, Kelas: [isi]
+- [ ] Kirim via LMS/form sesuai panduan
+- [ ] Periksa akses Drive: "Siapa saja yang memiliki link" (bukan private). Kalau terkunci, nilai -10 atau 0 sesuai panduan.
+
+## Status ringkas
+
+| Fase | Status |
+|---|---|
+| Fase 0 Persiapan | Sebagian selesai (Node.js & Docker terverifikasi; repo GitHub & kelas README belum) |
+| Fase 1 Init | Selesai lokal (menunggu push ke GitHub) |
+| Fase 2 Prisma + seeder | Belum mulai |
+| Fase 3 OOP | Belum mulai |
+| Fase 4 API | Belum mulai |
+| Fase 5 Error + search | Belum mulai |
+| Fase 6 UI | Belum mulai |
+| Fase 7 Docker | Belum mulai |
+| Fase 8 Pengujian akhir | Belum mulai |
+| Fase 9 Video | Belum mulai |
+| Fase 10 Animasi (opsional) | Belum diputuskan |
+| Fase 11 Pengumpulan | Belum mulai |
