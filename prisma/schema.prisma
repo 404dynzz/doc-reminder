@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model JenisDokumen {
+  id               Int       @id @default(autoincrement())
+  nama             String    @unique
+  masaBerlakuTahun Int?      @map("masa_berlaku_tahun")
+  isSeumurHidup    Boolean   @default(false) @map("is_seumur_hidup")
+  isBawaan         Boolean   @default(false) @map("is_bawaan")
+  dokumen          Dokumen[]
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@map("jenis_dokumen")
+}
+
+model Dokumen {
+  id            Int          @id @default(autoincrement())
+  jenisId       Int          @map("jenis_id")
+  jenis         String
+  namaDokumen   String       @map("nama_dokumen") @db.VarChar(100)
+  nomorDokumen  String       @map("nomor_dokumen") @db.VarChar(50)
+  tanggalTerbit DateTime?    @map("tanggal_terbit")
+  tanggalHabis  DateTime?    @map("tanggal_habis")
+  jenisDokumen  JenisDokumen @relation(fields: [jenisId], references: [id])
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  @@map("dokumen")
+}

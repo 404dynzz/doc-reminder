@@ -10,8 +10,8 @@
 
 ## Fase 0 — Persiapan
 
-- [ ] Buat repo publik `doc-reminder` di GitHub
-- [ ] Isi kelas di README (kelas Aldino)
+- [x] Buat repo publik `doc-reminder` di GitHub
+- [x] Isi kelas di README (kelas Aldino)
 - [x] Pastikan Node.js 20 dan Docker terinstall di lokal
 - [ ] Salin PRD, Starter Pack, AGENTS.md, TASK.md ke repo (atau link dari repo ke file ini). Jangan salin `DESIGN.md` sebagai acuan final — itu draf asisten; `design.md` Aldino disalin kalau sudah jadi.
 
@@ -22,16 +22,16 @@
 - [x] Buat `.env.example` (DATABASE_URL tanpa password asli)
 - [x] Buat README awal: nama, deskripsi, cara jalan lokal
 - [x] Commit 1: `init: proyek Next.js + TypeScript + Tailwind`
-- [ ] Push ke GitHub, pastikan repo publik dan commit terlihat
+- [x] Push ke GitHub, pastikan repo publik dan commit terlihat
 
 ## Fase 2 — Prisma schema + seeder (Commit 2)
 
-- [ ] Install Prisma: `npm install prisma @prisma/client`
-- [ ] Buat `prisma/schema.prisma` sesuai PRD §8 (tabel `jenis_dokumen` dan `dokumen`)
-- [ ] Buat `prisma/seed.ts` dengan 4 jenis bawaan + 5 dokumen fiktif (§16 PRD)
-- [ ] Verifikasi sisa hari seed per 28 Nov 2026: SIM 12 hari, STNK -180 hari, Paspor 478 hari, TOEFL 260 hari
-- [ ] Jalankan `npx prisma migrate dev --name init` dan `npx prisma db seed` di lokal, pastikan tabel terisi
-- [ ] Commit 2: `feat: Prisma schema dokumen + jenis_dokumen + seeder data fiktif`
+- [x] Install Prisma: `npm install prisma @prisma/client`
+- [x] Buat `prisma/schema.prisma` sesuai PRD §8 (tabel `jenis_dokumen` dan `dokumen`)
+- [x] Buat `prisma/seed.ts` dengan 4 jenis bawaan + 5 dokumen fiktif (§16 PRD)
+- [x] Verifikasi sisa hari seed per 28 Nov 2026: SIM 12 hari, STNK -180 hari, Paspor 478 hari, TOEFL 260 hari
+- [x] Jalankan `npx prisma migrate dev --name init` dan `npx prisma db seed` di lokal, pastikan tabel terisi
+- [x] Commit 2: `feat: Prisma schema dan seeder dokumen`
 
 ## Fase 3 — OOP (Commit 3)
 
@@ -111,7 +111,7 @@
 ## Fase 11 — Pengumpulan
 
 - [ ] Buat dokumen pengumpulan PDF atau README: identitas, link repo GitHub, link video Drive
-- [ ] Identitas: Aldino Julianto, NIM 2371020125, Kelas: [isi]
+- [ ] Identitas: Aldino Julianto, NIM 2371020125, Kelas: Semester 7 — Kelas D
 - [ ] Kirim via LMS/form sesuai panduan
 - [ ] Periksa akses Drive: "Siapa saja yang memiliki link" (bukan private). Kalau terkunci, nilai -10 atau 0 sesuai panduan.
 
@@ -119,9 +119,9 @@
 
 | Fase | Status |
 |---|---|
-| Fase 0 Persiapan | Sebagian selesai (Node.js & Docker terverifikasi; repo GitHub & kelas README belum) |
-| Fase 1 Init | Selesai lokal (menunggu push ke GitHub) |
-| Fase 2 Prisma + seeder | Belum mulai |
+| Fase 0 Persiapan | Selesai (repo GitHub, kelas di README, Node.js & Docker terverifikasi; catatan: file Starter Pack terpisah tidak ada di folder) |
+| Fase 1 Init | Selesai (Commit 1 sudah di-push ke GitHub) |
+| Fase 2 Prisma + seeder | Selesai (Commit 2: schema, migrasi init, dan seeder data fiktif terverifikasi) |
 | Fase 3 OOP | Belum mulai |
 | Fase 4 API | Belum mulai |
 | Fase 5 Error + search | Belum mulai |

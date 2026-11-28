@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DocReminder — Pengingat Masa Berlaku Dokumen",
+  title: "DocReminder: Pengingat Masa Berlaku Dokumen",
   description:
     "Pengingat Masa Berlaku KTP, SIM, STNK, dan Paspor",
 };

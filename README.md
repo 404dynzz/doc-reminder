@@ -1,54 +1,43 @@
 # DocReminder
 
-Pengingat Masa Berlaku KTP, SIM, STNK, dan Paspor.
+Aplikasi pencatat dan pengingat masa berlaku KTP, SIM, STNK, Paspor, serta jenis dokumen tambahan lainnya.
 
-**Nama:** Aldino Julianto
-**NIM:** 2371020125
-**Kelas:** _(isi kelas)_
+- Nama: Aldino Julianto
+- NIM: 2371020125
+- Kelas: Semester 7, Kelas D
 
-## Deskripsi
+## Tentang proyek
 
-DocReminder adalah aplikasi web untuk mencatat dan memantau masa berlaku dokumen penting. Sistem menghitung sisa hari dan status tiap dokumen secara otomatis, sehingga pengguna tahu mana yang segera habis sebelum terlambat.
+DocReminder dibuat untuk mencatat dokumen penting dan memantau masa berlakunya dalam satu daftar tanpa perlu login. Tanggal habis, sisa hari, dan status dihitung otomatis dari aturan tiap jenis dokumen, jadi dokumen yang hampir habis atau sudah kedaluwarsa langsung kelihatan.
 
-Fitur utama:
-- CRUD dokumen dengan 4 jenis bawaan (KTP, SIM, STNK, Paspor) + jenis custom
-- Hitung tanggal habis otomatis lewat OOP (subclass per jenis dokumen)
-- Status otomatis: Aktif, Segera Habis, Kedaluwarsa, Seumur Hidup
-- Filter, search, sorting, dan pagination
-- Tanpa login — aplikasi lokal untuk satu pengguna
+Status dokumen dibagi menjadi Aktif, Segera Habis (H-30 dan H-7), Kedaluwarsa, dan Seumur Hidup (khusus KTP atau dokumen custom seumur hidup). Semua data contoh yang dipakai di proyek ini bersifat fiktif.
 
-## Stack
+## Teknologi yang dipakai
 
-- Next.js App Router + TypeScript
-- Tailwind CSS
-- Prisma + PostgreSQL 16
-- Docker (app + db)
+Next.js (App Router, TypeScript), Tailwind CSS, Prisma ORM, PostgreSQL 16, dan Docker.
 
-## Cara Jalan Lokal (Development)
+## Menjalankan secara lokal
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000).
+Setelah server jalan, buka `http://localhost:3000`.
 
-## Cara Jalan Docker
+## Menjalankan dengan Docker
 
 ```bash
 docker compose up --build
 ```
 
-Buka [http://localhost:3000](http://localhost:3000) dan [http://localhost:3000/api/dokumen](http://localhost:3000/api/dokumen).
+Buka `http://localhost:3000` untuk halaman utama dan `http://localhost:3000/api/dokumen` untuk melihat respons API.
 
-## Link
+## Tautan
 
-- **Repo GitHub:** _(isi setelah repo dibuat)_
-- **Video Google Drive:** _(isi setelah diunggah)_
+- Repo GitHub: https://github.com/404dynzz/doc-reminder
+- Video demo (Google Drive): *(akan diisi setelah video diunggah)*
 
-## Pengembangan Lanjutan
+## Di luar cakupan saat ini
 
-- Pajak STNK tahunan
-- Pengingat email
-- Upload foto dokumen
-- Login multi-user
+Hal-hal berikut belum masuk di versi ini dan dicatat sebagai pengembangan lanjutan: pelacakan pajak STNK tahunan, pengingat via email, unggah foto dokumen, serta sistem multi-user dengan login.
