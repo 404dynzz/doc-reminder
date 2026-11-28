@@ -1,54 +1,68 @@
-# FigureAI — Style Reference
-> Robotics lab catalog. White technical documentation is interrupted by cinematic evidence of a humanoid moving through real interiors.
+# Apple — Style Reference
+> foldable device in a white gallery. Center product renders as the visual event, with typography and blue controls kept deliberately quiet around it.
 
 **Theme:** light
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-FigureAI treats the website as a product dossier: expansive white fields, exact black type, and full-bleed humanoid photography carry nearly all of the visual weight. The mechanical PP Neue Machina display face appears in large uppercase declarations and technical specifications, while Neue Haas Grotesk keeps descriptions, forms, and controls human-scaled. Dark photographic chapters interrupt the white canvas with white overlay copy; color is withheld so the robot’s black visor, pale body, and textured materials remain the visual event.
+Apple treats the product page as a white gallery: enormous product photography occupies the center while compact black typography gives each claim a controlled, almost editorial weight. The page alternates seamless white storytelling sections with #f5f5f7 feature bands containing oversized #ffffff cards, using one saturated blue only for links and compact conversion controls. Rounded 28px media frames soften the hardware-led composition without turning the page into a card dashboard; nearly every surface stays flat and shadowless.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Lab White | `#ffffff` | `--color-lab-white` | Page canvas, light content surfaces, reversed type, and sparse structural borders |
-| Figure Black | `#0c0c0c` | `--color-figure-black` | Primary editorial text, dark pill button fill, navigation marks, and hairline action borders |
-| Absolute Black | `#000000` | `--color-absolute-black` | Full-bleed dark media chapters, black hero surfaces, and form text |
-| Machine Gray | `#6d6d6d` | `--color-machine-gray` | Technical measurements, secondary labels, muted navigation text, and subdued metadata |
-| Calibration Gray | `#cecece` | `--color-calibration-gray` | 1px navigation separators and light technical rules |
+| Gallery White | `#ffffff` | `--color-gallery-white` | Primary page canvas, hero background, product story sections, and feature-card surfaces |
+| Studio Mist | `#f5f5f7` | `--color-studio-mist` | Alternate full-width section background, feature-stage backdrop, footer surface, and muted content blocks |
+| Paper Frost | `#fafafc` | `--color-paper-frost` | Opened global-navigation surface and secondary pale fill |
+| Hairline Silver | `#d6d6d6` | `--color-hairline-silver` | 1px dividers, restrained control outlines, and subtle separators |
+| Control Gray | `#e6e6e8` | `--color-control-gray` | Disabled control fills, subdued utility surfaces, and single-pixel navigation edge treatment |
+| Ink | `#1d1d1f` | `--color-ink` | Headlines, primary body copy, navigation labels, and dark utility icons |
+| Slate | `#707070` | `--color-slate` | Secondary copy, legal text, subdued navigation content, and low-emphasis glyphs |
+| Steel | `#86868b` | `--color-steel` | Input outlines, inactive indicators, and fine outlined-control edges |
+| Apple Blue | `#0066cc` | `--color-apple-blue` | Inline links, section links, and blue text controls — a precise blue punctuation against monochrome product storytelling |
+| Pricing Blue | `#0071e3` | `--color-pricing-blue` | Filled pricing and learn-more controls — the brighter blue reserves visual urgency for compact conversion moments |
+| Launch Orange | `#b64400` | `--color-launch-orange` | Small launch-status labels such as new-product markers |
 
 ## Tokens — Typography
 
-### pp-neue-machina-plain — Uppercase navigation, technical figures, image-overlay headlines, and the 122px display title. Its monospaced-machine character turns labels and specifications into product instrumentation rather than conventional marketing type. · `--font-pp-neue-machina-plain`
-- **Substitute:** Space Grotesk
-- **Weights:** 400
-- **Sizes:** 14px, 28px, 52px, 122px
-- **Line height:** 1.00, 1.11
-- **Letter spacing:** -1.22px at 122px; normal at 28px and 52px; +0.28px at 14px navigation
-- **OpenType features:** `"ss12"`
-- **Role:** Uppercase navigation, technical figures, image-overlay headlines, and the 122px display title. Its monospaced-machine character turns labels and specifications into product instrumentation rather than conventional marketing type.
+### SF Pro Display — Product names, display headlines, large feature statements, and section-level product claims. The 80px/600 hero treatment tightens to -1.2px, making the largest type feel compact rather than promotional. · `--font-sf-pro-display`
+- **Substitute:** Inter, Helvetica Neue, Arial
+- **Weights:** 400, 500, 600
+- **Sizes:** 19px, 21px, 24px, 28px, 40px, 48px, 80px
+- **Line height:** 1.00, 1.05, 1.08, 1.14, 1.17, 1.21, 1.33, 1.38
+- **Letter spacing:** -1.2px at 80px; normal at 40px; +0.23px at 19-21px; profile range -0.015em to 0.012em
+- **OpenType features:** `"numr"`
+- **Role:** Product names, display headlines, large feature statements, and section-level product claims. The 80px/600 hero treatment tightens to -1.2px, making the largest type feel compact rather than promotional.
 
-### neue-haas-grot-text — Body copy, contact fields, utility links, buttons, and small editorial headings. The slightly tightened grotesk keeps explanatory writing compact beside oversized technical display type. · `--font-neue-haas-grot-text`
-- **Substitute:** Inter
-- **Weights:** 400, 500
-- **Sizes:** 14px, 16px, 17px, 22px
-- **Line height:** 1.00, 1.10, 1.20, 1.50, 1.60
-- **Letter spacing:** -0.14px at 14px, -0.16px at 16px, -0.17px at 17px, -0.22px at 22px
-- **OpenType features:** `"ss12"`
-- **Role:** Body copy, contact fields, utility links, buttons, and small editorial headings. The slightly tightened grotesk keeps explanatory writing compact beside oversized technical display type.
+### SF Pro Text — Navigation, body copy, links, compact buttons, pricing details, labels, and footnotes. The consistently negative tracking lets small interface text remain dense and Apple-specific instead of looking like generic system UI. · `--font-sf-pro-text`
+- **Substitute:** Inter, Helvetica Neue, Arial
+- **Weights:** 400, 500, 600
+- **Sizes:** 10px, 12px, 14px, 17px, 20px, 26px, 44px
+- **Line height:** 1.00, 1.18, 1.24, 1.29, 1.33, 1.43, 1.47
+- **Letter spacing:** -0.37px at 10px, -0.12px at 12px, -0.22px at 14px, -0.37px at 17px; profile range -0.037em to -0.003em
+- **OpenType features:** `"numr"`
+- **Role:** Navigation, body copy, links, compact buttons, pricing details, labels, and footnotes. The consistently negative tracking lets small interface text remain dense and Apple-specific instead of looking like generic system UI.
+
+### Arial — Fallback text inside the observed search/input control only. · `--font-arial`
+- **Substitute:** Arial
+- **Weights:** 400
+- **Sizes:** 13px
+- **Line height:** 1.20
+- **Role:** Fallback text inside the observed search/input control only.
 
 ### Type Scale
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| nav | pp-neue-machina-plain | 400 | 14px | 1 | 0.28px | `--text-nav` |
-| button-label | neue-haas-grot-text | 500 | 14px | 1.2 | 0px | `--text-button-label` |
-| body | neue-haas-grot-text | 400 | 16px | 1.5 | -0.16px | `--text-body` |
-| body-large | neue-haas-grot-text | 400 | 17px | 1.6 | -0.17px | `--text-body-large` |
-| editorial-heading | neue-haas-grot-text | 400 | 22px | 1.1 | -0.22px | `--text-editorial-heading` |
-| media-heading | pp-neue-machina-plain | 400 | 28px | 1.11 | 0px | `--text-media-heading` |
-| technical-stat | pp-neue-machina-plain | 400 | 52px | 1.11 | 0px | `--text-technical-stat` |
-| display | pp-neue-machina-plain | 400 | 122px | 1 | -1.22px | `--text-display` |
+| global-nav | SF Pro Text | 400 | 12px | 1 | -0.12px | `--text-global-nav` |
+| compact-control | SF Pro Text | 400 | 12px | 1.33 | -0.12px | `--text-compact-control` |
+| body-small | SF Pro Text | 400 | 14px | 1.29 | -0.224px | `--text-body-small` |
+| body | SF Pro Text | 400 | 17px | 1.47 | -0.374px | `--text-body` |
+| feature-copy | SF Pro Text | 400 | 17px | 1.24 | -0.374px | `--text-feature-copy` |
+| product-nav-title | SF Pro Display | 600 | 19px | 1.21 | 0.228px | `--text-product-nav-title` |
+| product-kicker | SF Pro Display | 600 | 21px | 1 | 0.231px | `--text-product-kicker` |
+| feature-heading | SF Pro Display | 600 | 40px | 1 | 0px | `--text-feature-heading` |
+| hero-display | SF Pro Display | 600 | 80px | 1.05 | -1.2px | `--text-hero-display` |
 
 ## Tokens — Spacing & Shapes
 
@@ -62,6 +76,7 @@ FigureAI treats the website as a product dossier: expansive white fields, exact 
 |------|-------|-------|
 | 4 | 4px | `--spacing-4` |
 | 8 | 8px | `--spacing-8` |
+| 12 | 12px | `--spacing-12` |
 | 16 | 16px | `--spacing-16` |
 | 20 | 20px | `--spacing-20` |
 | 24 | 24px | `--spacing-24` |
@@ -69,148 +84,174 @@ FigureAI treats the website as a product dossier: expansive white fields, exact 
 | 32 | 32px | `--spacing-32` |
 | 40 | 40px | `--spacing-40` |
 | 48 | 48px | `--spacing-48` |
-| 56 | 56px | `--spacing-56` |
-| 60 | 60px | `--spacing-60` |
+| 52 | 52px | `--spacing-52` |
+| 64 | 64px | `--spacing-64` |
+| 76 | 76px | `--spacing-76` |
 | 80 | 80px | `--spacing-80` |
-| 96 | 96px | `--spacing-96` |
+| 128 | 128px | `--spacing-128` |
+| 144 | 144px | `--spacing-144` |
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
-| links | 8px |
-| pills | 9999px |
-| images | 0px |
-| inputs | 0px |
-| buttons | 24px |
-| content-panels | 12px |
-| utility-controls | 29px |
+| cards | 28px |
+| links | 10px |
+| pills | 36px |
+| badges | 0px |
+| images | 28px |
+| inputs | 980px |
+| buttons | 9999px |
+| navigation | 20px |
+
+### Shadows
+
+| Name | Value | Token |
+|------|-------|-------|
+| subtle | `rgb(230, 230, 232) 0px 0px 0px 1px` | `--shadow-subtle` |
+| subtle-2 | `rgb(134, 134, 139) 0px 0px 0px 1px` | `--shadow-subtle-2` |
 
 ### Layout
 
-- **Section gap:** 40px
-- **Card padding:** 32px
+- **Section gap:** 90px
+- **Card padding:** 28px
 - **Element gap:** 20px
 
 ## Components
 
-### Transparent Overlay Header
-**Role:** Global navigation placed over hero media
+### Global Store Navigation
+**Role:** Persistent utility navigation
 
-Use a 98px-tall transparent header over the opening image, with a blurred backdrop of 10px or 16px. Set the Figure mark and six PP Neue Machina navigation labels in Lab White at 14px/14px, 400 weight, uppercase, with +0.28px tracking.
+A 44px-tall white navigation bar with Apple glyph, compact SF Pro Text 12px/400 links, and rgba(0,0,0,0.8) labels. Keep controls unboxed; opened navigation uses #fafafc with a 1px #e6e6e8 edge and blur(20px).
 
-### Technical Navigation Link
-**Role:** Desktop section navigation item
+### Product Local Navigation
+**Role:** Product-page header and conversion controls
 
-Render as PP Neue Machina 14px/14px, 400 weight, uppercase, +0.28px tracking. Use Lab White on dark media and Figure Black on light sections; separate grouped navigation with Calibration Gray 1px rules where dividers are needed.
+A white local bar carries the product name in SF Pro Display 19px/600 and compact right-aligned pill controls. Use a 20px container radius where the local bar is floated over the page, with #d6d6d6 as the hairline boundary.
 
-### Figure Display Hero
-**Role:** Opening product introduction
+### Outlined Explore Pill
+**Role:** Secondary product-navigation control
 
-Use a white, edge-to-edge hero with the humanoid product crop occupying the left side and a Figure Black PP Neue Machina title at 122px/122px with -1.22px tracking on the right. Place supporting Neue Haas Grotesk text at 16px/24px with -0.16px tracking directly beneath the title.
+Use transparent fill, #1d1d1f text, a 1px #86868b outline, and a 9999px radius. Set compact SF Pro Text 12px/400 type with 16px line height; do not give this secondary control a colored fill.
 
-### Technical Specification Rail
-**Role:** Measured product attributes beside a product crop
-
-Stack right-aligned Machine Gray labels and PP Neue Machina values on Lab White. Use 52px/57.72px values at 400 weight, 16px/24px supporting labels, and divide each row with a 1px Calibration Gray horizontal rule.
-
-### Cinematic Image Chapter
-**Role:** Full-bleed contextual robot photography
-
-Use full-width, square-edged photographic frames with no card treatment. On dark or shadowed photography, anchor a Lab White PP Neue Machina uppercase heading at 28px/31.08px and a Lab White Neue Haas Grotesk paragraph at 17px/27.2px in a lower corner.
-
-### Black Pill Button
+### Pricing Blue Pill
 **Role:** Filled conversion control
 
-Fill with Figure Black and use Lab White Neue Haas Grotesk text at 14px/16.8px, 500 weight. Set a 24px radius, 0px vertical padding, 32px horizontal padding, and a Figure Black border.
+Use #0071e3 fill with #ffffff SF Pro Text 12px/400 at 16px line height and -0.12px tracking. Set a 9999px radius; this blue treatment stays compact inside the product bar and floating pricing callout.
 
-### Underlined Contact Control
-**Role:** Text-led secondary action
+### Hero Product Stage
+**Role:** Launch introduction
 
-Use a transparent background, Figure Black Neue Haas Grotesk text at 14px/16.8px and 500 weight, 0px radius, and no internal padding. Draw the affordance with a Figure Black 1px border or underline rather than a filled surface.
+Set a #ffffff full-bleed visual stage with centered product name in SF Pro Display 21px/600, then an 80px/600 display statement at 84px line height and -1.2px tracking. Place the foldable-device render directly beneath the text without a containing card.
 
-### Contact Text Input
-**Role:** Minimal contact-form field
+### Floating Pricing Callout
+**Role:** Purchase context over product imagery
 
-Keep the field transparent with 0px radius and no internal padding. Use black 14px Neue Haas Grotesk text at 1.5 line-height and a single black 1px rule; do not enclose it in a rounded gray box.
+Float a #ffffff rounded 28px capsule near the lower product render with 14px/600 #1d1d1f pricing text and compact secondary copy. Keep the blue Pricing Blue pill inside the callout; do not use drop shadows.
 
-### Editorial Section Heading
-**Role:** Light-surface supporting section title
+### Section Anchor Navigation
+**Role:** In-page feature navigation
 
-Use Neue Haas Grotesk at 22px/24.2px, 400 weight, with -0.22px tracking in Figure Black. This quieter, sentence-case heading sits on Lab White rather than competing with the machine-display headlines.
+Render a horizontal list of SF Pro Text 17px/500 labels at 25px line height and -0.374px tracking in #1d1d1f. Use transparent backgrounds, 28px vertical padding, and no card or underline treatment.
 
-### Technical Statistic
-**Role:** Measurement readout
+### Highlights Stage
+**Role:** Feature-carousel section
 
-Set the value in PP Neue Machina at 52px/57.72px, 400 weight, Machine Gray; pair it with a smaller Machine Gray descriptor and align both to the right edge of the specification rail.
+Use #f5f5f7 as the full section background, with a large #1d1d1f section heading and an Apple Blue text link aligned opposite it. Feature slides are #ffffff 28px-radius cards with no shadow.
 
-### Footer Navigation Matrix
-**Role:** Dense closing site navigation
+### Feature Media Card
+**Role:** Product-detail showcase
 
-Arrange grouped links with 16px to 24px internal gaps and 40px group separation. Use Neue Haas Grotesk body text at 16px/24px for utility content and PP Neue Machina 14px uppercase labels where section navigation repeats.
+Use a #ffffff surface, 28px radius, no border, and no shadow. Center the device render with an SF Pro Display 24px/600 or 40px/600 feature statement above it; media may crop beyond the card edge.
+
+### Carousel Playback Control
+**Role:** Highlights media control
+
+Use a translucent control track based on rgba(210,210,215,0.64), 36px radius, and subdued rgba(0,0,0,0.56) glyphs. Keep slide dots and pause control grouped in a small pill rather than adding visible card chrome.
+
+### Editorial Feature Block
+**Role:** Long-form product story
+
+Place a small #1d1d1f SF Pro Display kicker above a large left-aligned display statement, followed by SF Pro Text 17px/400 body copy at approximately 21px line height and -0.374px tracking. The accompanying hardware image is oversized and allowed to enter from the opposite side.
+
+### Rounded Search Input
+**Role:** Global navigation search
+
+Use #ffffff fill, #1d1d1f 13px Arial text, 24px left padding, 45px right padding, a 1px #86868b outline, and a 980px radius. Keep the default field visually absent until expanded from navigation.
+
+### Launch Status Label
+**Role:** New-product annotation
+
+Use #b64400 SF Pro Text 12px/600 with 16px line height and -0.12px tracking. Leave it as plain text with no pill background or border.
 
 ## Do's and Don'ts
 
 ### Do
-- Keep the primary canvas Lab White #ffffff and reserve Absolute Black #000000 for full-bleed media chapters.
-- Set display titles in pp-neue-machina-plain 400; use 122px/122px with -1.22px tracking for the largest light-surface statement.
-- Use pp-neue-machina-plain at 14px/14px with +0.28px tracking for uppercase navigation labels.
-- Set explanatory paragraphs in neue-haas-grot-text 17px/27.2px with -0.17px tracking.
-- Use Figure Black #0c0c0c filled buttons only with a 24px radius and 32px horizontal padding.
-- Build specification rows from Machine Gray #6d6d6d type and 1px Calibration Gray #cecece rules.
-- Use 20px element gaps, 32px content padding, and 40px section gaps as the default rhythm.
+- Use #ffffff as the default product-story canvas and reserve #f5f5f7 for full-width feature bands and footer regions.
+- Set display hero statements in SF Pro Display 80px/600, 84px line height, and -1.2px tracking.
+- Use SF Pro Text 17px/400 with -0.374px tracking for feature paragraphs and in-page navigation at 17px/500.
+- Use 28px radius for feature cards and contained media; keep those cards shadowless.
+- Use #0071e3 only for compact filled conversion pills with #ffffff 12px SF Pro Text.
+- Use #0066cc for inline links and textual section links rather than turning every navigation item blue.
+- Space major storytelling sections by 90px and use 20px gaps between related interface elements.
 
 ### Don't
-- Do not introduce saturated accent colors, gradients, or colorful status treatments.
-- Do not place display headlines in a bold 600 or 700 weight; pp-neue-machina-plain remains 400.
-- Do not round photographic frames or turn full-bleed image chapters into floating cards.
-- Do not use heavy box shadows; separate sections through white space, image boundaries, and 1px rules.
-- Do not use gray filled input fields; contact fields stay transparent with square 0px corners.
-- Do not use Machine Gray #6d6d6d for long copy on Absolute Black #000000.
-- Do not replace the 24px pill button with a rectangular button or a 9999px capsule.
+- Do not add gradients; product imagery supplies the page’s color and visual depth.
+- Do not use shadows on feature cards, editorial blocks, or floating pricing capsules.
+- Do not replace the 28px feature-card radius with 8px, 12px, or square corners.
+- Do not use #0071e3 as a large hero background or a universal filled button color.
+- Do not set hero headlines in bold 700 or wider tracking than -1.2px at 80px.
+- Do not introduce colored status pills for launch labels; use bare #b64400 12px text.
+- Do not place dense boxed UI panels over the product renders; keep #ffffff space around hardware imagery.
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Lab White Canvas | `#ffffff` | Primary page background, product specification field, and light editorial sections. |
-| 1 | Figure Black Surface | `#0c0c0c` | Filled pill controls, dark marks, and high-contrast editorial text. |
-| 2 | Absolute Black Media Field | `#000000` | Dark image chapters and immersive hero-level media surfaces. |
+| 0 | Gallery White | `#ffffff` | Primary hero, editorial canvas, local navigation, and feature-card surface. |
+| 1 | Studio Mist | `#f5f5f7` | Alternate section band, carousel backdrop, muted content area, and footer. |
+| 2 | Paper Frost | `#fafafc` | Opened global-navigation layer. |
+| 3 | Control Gray | `#e6e6e8` | Disabled or subdued utility-control fill and thin navigation edge. |
 
 ## Elevation
 
-Avoid floating elevation. Components sit flush on their surface; depth comes from full-bleed photography, black-to-white chapter changes, thin 1px rules, and the header’s restrained backdrop blur.
+Surfaces gain separation through #ffffff against #f5f5f7, 28px media corners, and sparse 1px #d6d6d6 edges rather than cast shadows. The only elevation-like marks are 0 0 0 1px outlines on navigation and selected controls.
 
 ## Imagery
 
-Photography is the primary graphic system: tightly cropped, high-resolution product portraits expose the robot’s glossy black visor, white shell, textile-like gray body surface, and mechanical joints. The opening uses isolated product imagery on pure white, while later imagery places the humanoid in dark, architectural residential interiors; these frames are full-bleed, square-edged, and used as proof rather than decoration. Icons are minimal and monochrome, including the stepped Figure mark; there are no illustrated scenes, ornamental gradients, or colorful diagrams. Pages are image-led, with sparse type occupying open areas of the same frame or a controlled edge of the photograph.
+The page is dominated by high-resolution product photography and device renders rather than illustration. Hardware is isolated against pure white or warm neutral image backdrops, often cropped at an oversized scale so the fold and thin profile become the composition; hands appear in the hero to demonstrate physical scale. Images are either edge-free on the white hero canvas or contained in large 28px-radius white cards against #f5f5f7. Product UI appears inside device screens as explanatory evidence, while icons remain small, monochrome global-navigation glyphs.
 
 ## Layout
 
-The page is an edge-to-edge editorial sequence rather than a centered card layout. A transparent 98px header overlays the opening white product hero, where an oversized humanoid crop occupies the left half and a large right-side product title with compact explanatory copy occupies the remaining field. Product documentation follows as a split composition: an enlarged torso crop on the left and a vertically stacked, right-aligned specification rail on white at right. Later chapters shift to full-bleed, dark interior photography with lower-corner white copy, then return to light contact and footer areas; navigation is a thin top bar rather than a sidebar or mega-menu.
+The page begins with a compact global store navigation above a product-local navigation bar, then opens into a centered white hero with stacked product label, oversized headline, preorder copy, a dominant foldable-phone render, and a floating pricing capsule. Storytelling proceeds through a light-gray #f5f5f7 highlights band with a horizontally advancing set of large white 28px-radius media cards, followed by wide white editorial sections that pair left-aligned text blocks with oversized product imagery entering from the right or below. Section headers introduce each chapter, while an in-page horizontal anchor navigation supports long-form scrolling; the page is spacious, image-led, and does not rely on visible grid lines or conventional card stacks.
 
 ## Agent Prompt Guide
 
 Quick Color Reference:
-- Lab White: #ffffff — Page canvas, light content surfaces, reversed type, and sparse structural borders
-- Figure Black: #0c0c0c — Primary editorial text, dark pill button fill, navigation marks, and hairline action borders
-- Absolute Black: #000000 — Full-bleed dark media chapters, black hero surfaces, and form text
-- Machine Gray: #6d6d6d — Technical measurements, secondary labels, muted navigation text, and subdued metadata
-- Calibration Gray: #cecece — 1px navigation separators and light technical rules
+- Gallery White: #ffffff — Primary page canvas, hero background, product story sections, and feature-card surfaces
+- Studio Mist: #f5f5f7 — Alternate full-width section background, feature-stage backdrop, footer surface, and muted content blocks
+- Paper Frost: #fafafc — Opened global-navigation surface and secondary pale fill
+- Hairline Silver: #d6d6d6 — 1px dividers, restrained control outlines, and subtle separators
+- Control Gray: #e6e6e8 — Disabled control fills, subdued utility surfaces, and single-pixel navigation edge treatment
+- Ink: #1d1d1f — Headlines, primary body copy, navigation labels, and dark utility icons
+- Slate: #707070 — Secondary copy, legal text, subdued navigation content, and low-emphasis glyphs
+- Steel: #86868b — Input outlines, inactive indicators, and fine outlined-control edges
+- Apple Blue: #0066cc — Inline links, section links, and blue text controls — a precise blue punctuation against monochrome product storytelling
+- Pricing Blue: #0071e3 — Filled pricing and learn-more controls — the brighter blue reserves visual urgency for compact conversion moments
+- Launch Orange: #b64400 — Small launch-status labels such as new-product markers
 
-Create a white FigureAI product hero with a square-edged humanoid crop filling the left half; place a Figure Black #0c0c0c pp-neue-machina-plain 400 title at 122px/122px with -1.22px tracking on the right, followed by neue-haas-grot-text 16px/24px body copy.
-Create a Lab White #ffffff specification rail with six right-aligned rows; use Machine Gray #6d6d6d pp-neue-machina-plain 400 values at 52px/57.72px, small Neue Haas labels, and 1px Calibration Gray #cecece dividers.
-Create a full-bleed dark residential robot photograph with square edges; overlay a lower-corner Lab White #ffffff pp-neue-machina-plain uppercase heading at 28px/31.08px and a Lab White neue-haas-grot-text paragraph at 17px/27.2px.
-Create a Figure Black #0c0c0c conversion button with Lab White #ffffff neue-haas-grot-text 500 text at 14px/16.8px, 24px radius, and 0px 32px padding.
-Create a minimal Lab White #ffffff contact field with black neue-haas-grot-text 14px at 1.5 line-height, transparent fill, 0px radius, and one 1px black underline.
+Create a #ffffff launch hero with centered SF Pro Display 21px/600 product label and a centered 80px/600, 84px-line-height headline in Ink (#1d1d1f); place an oversized foldable-device render directly below with no enclosing card.
+Create a Product Local Navigation bar with an SF Pro Display 19px/600 Ink product title, an outlined Explore Pill, and a Pricing Blue (#0071e3) 9999px-radius pricing pill using #ffffff SF Pro Text 12px/400.
+Create a Studio Mist (#f5f5f7) highlights section with an Ink heading and Apple Blue (#0066cc) text link; use a #ffffff 28px-radius feature media card with no shadow and an SF Pro Display 40px/600 feature statement.
+Create a white editorial product section with a left-aligned Ink feature statement and SF Pro Text 17px/400 body copy at 21px line height and -0.374px tracking; crop a large product photograph into the right side.
+Create a floating #ffffff 28px-radius pricing callout over a product render using Ink 14px/600 pricing copy and a compact Pricing Blue 9999px-radius pill.
 
 ## Similar Brands
 
-- **Nothing** — Shares oversized product-led compositions, severe monochrome restraint, and hardware details treated as editorial evidence.
-- **Tesla** — Shares full-bleed product photography, sparse conversion controls, and specification-driven storytelling.
-- **Apple** — Shares isolated object photography on broad white fields and minimal supporting copy around a hero object.
-- **Unitree Robotics** — Shares humanoid robotics imagery, technical product framing, and dark cinematic demonstrations.
-- **Teenage Engineering** — Shares technical typography, product-catalog pacing, and a monochrome hardware-first visual vocabulary.
+- **Google Pixel** — Product-led landing pages pair isolated hardware renders with generous white space and compact blue conversion controls.
+- **Sony** — Large hardware photography and restrained editorial feature chapters make the product, rather than decorative interface chrome, carry the page.
+- **Nothing** — Uses oversized device imagery and sparse product storytelling, though Apple’s palette is more monochrome and its controls are smaller.
+- **Tesla** — Full-width product visual stages and minimal surrounding UI create a similarly showroom-like conversion flow.
 
 ## Quick Start
 
@@ -219,50 +260,62 @@ Create a minimal Lab White #ffffff contact field with black neue-haas-grot-text 
 ```css
 :root {
   /* Colors */
-  --color-lab-white: #ffffff;
-  --color-figure-black: #0c0c0c;
-  --color-absolute-black: #000000;
-  --color-machine-gray: #6d6d6d;
-  --color-calibration-gray: #cecece;
+  --color-gallery-white: #ffffff;
+  --color-studio-mist: #f5f5f7;
+  --color-paper-frost: #fafafc;
+  --color-hairline-silver: #d6d6d6;
+  --color-control-gray: #e6e6e8;
+  --color-ink: #1d1d1f;
+  --color-slate: #707070;
+  --color-steel: #86868b;
+  --color-apple-blue: #0066cc;
+  --color-pricing-blue: #0071e3;
+  --color-launch-orange: #b64400;
 
   /* Typography — Font Families */
-  --font-pp-neue-machina-plain: 'pp-neue-machina-plain', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-neue-haas-grot-text: 'neue-haas-grot-text', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-display: 'SF Pro Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-text: 'SF Pro Text', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-arial: 'Arial', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-nav: 14px;
-  --leading-nav: 1;
-  --tracking-nav: 0.28px;
-  --text-button-label: 14px;
-  --leading-button-label: 1.2;
-  --tracking-button-label: 0px;
-  --text-body: 16px;
-  --leading-body: 1.5;
-  --tracking-body: -0.16px;
-  --text-body-large: 17px;
-  --leading-body-large: 1.6;
-  --tracking-body-large: -0.17px;
-  --text-editorial-heading: 22px;
-  --leading-editorial-heading: 1.1;
-  --tracking-editorial-heading: -0.22px;
-  --text-media-heading: 28px;
-  --leading-media-heading: 1.11;
-  --tracking-media-heading: 0px;
-  --text-technical-stat: 52px;
-  --leading-technical-stat: 1.11;
-  --tracking-technical-stat: 0px;
-  --text-display: 122px;
-  --leading-display: 1;
-  --tracking-display: -1.22px;
+  --text-global-nav: 12px;
+  --leading-global-nav: 1;
+  --tracking-global-nav: -0.12px;
+  --text-compact-control: 12px;
+  --leading-compact-control: 1.33;
+  --tracking-compact-control: -0.12px;
+  --text-body-small: 14px;
+  --leading-body-small: 1.29;
+  --tracking-body-small: -0.224px;
+  --text-body: 17px;
+  --leading-body: 1.47;
+  --tracking-body: -0.374px;
+  --text-feature-copy: 17px;
+  --leading-feature-copy: 1.24;
+  --tracking-feature-copy: -0.374px;
+  --text-product-nav-title: 19px;
+  --leading-product-nav-title: 1.21;
+  --tracking-product-nav-title: 0.228px;
+  --text-product-kicker: 21px;
+  --leading-product-kicker: 1;
+  --tracking-product-kicker: 0.231px;
+  --text-feature-heading: 40px;
+  --leading-feature-heading: 1;
+  --tracking-feature-heading: 0px;
+  --text-hero-display: 80px;
+  --leading-hero-display: 1.05;
+  --tracking-hero-display: -1.2px;
 
   /* Typography — Weights */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
   /* Spacing */
   --spacing-unit: 4px;
   --spacing-4: 4px;
   --spacing-8: 8px;
+  --spacing-12: 12px;
   --spacing-16: 16px;
   --spacing-20: 20px;
   --spacing-24: 24px;
@@ -270,36 +323,50 @@ Create a minimal Lab White #ffffff contact field with black neue-haas-grot-text 
   --spacing-32: 32px;
   --spacing-40: 40px;
   --spacing-48: 48px;
-  --spacing-56: 56px;
-  --spacing-60: 60px;
+  --spacing-52: 52px;
+  --spacing-64: 64px;
+  --spacing-76: 76px;
   --spacing-80: 80px;
-  --spacing-96: 96px;
+  --spacing-128: 128px;
+  --spacing-144: 144px;
 
   /* Layout */
-  --section-gap: 40px;
-  --card-padding: 32px;
+  --section-gap: 90px;
+  --card-padding: 28px;
   --element-gap: 20px;
 
   /* Border Radius */
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 29px;
-  --radius-full: 9999px;
+  --radius-md: 4px;
+  --radius-lg: 10px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --radius-3xl-2: 32px;
+  --radius-3xl-3: 36px;
+  --radius-full: 120px;
+  --radius-full-2: 170px;
+  --radius-full-3: 980px;
+  --radius-full-4: 999px;
+  --radius-full-5: 9999px;
 
   /* Named Radii */
-  --radius-links: 8px;
-  --radius-pills: 9999px;
-  --radius-images: 0px;
-  --radius-inputs: 0px;
-  --radius-buttons: 24px;
-  --radius-content-panels: 12px;
-  --radius-utility-controls: 29px;
+  --radius-cards: 28px;
+  --radius-links: 10px;
+  --radius-pills: 36px;
+  --radius-badges: 0px;
+  --radius-images: 28px;
+  --radius-inputs: 980px;
+  --radius-buttons: 9999px;
+  --radius-navigation: 20px;
+
+  /* Shadows */
+  --shadow-subtle: rgb(230, 230, 232) 0px 0px 0px 1px;
+  --shadow-subtle-2: rgb(134, 134, 139) 0px 0px 0px 1px;
 
   /* Surfaces */
-  --surface-lab-white-canvas: #ffffff;
-  --surface-figure-black-surface: #0c0c0c;
-  --surface-absolute-black-media-field: #000000;
+  --surface-gallery-white: #ffffff;
+  --surface-studio-mist: #f5f5f7;
+  --surface-paper-frost: #fafafc;
+  --surface-control-gray: #e6e6e8;
 }
 ```
 
@@ -308,45 +375,56 @@ Create a minimal Lab White #ffffff contact field with black neue-haas-grot-text 
 ```css
 @theme {
   /* Colors */
-  --color-lab-white: #ffffff;
-  --color-figure-black: #0c0c0c;
-  --color-absolute-black: #000000;
-  --color-machine-gray: #6d6d6d;
-  --color-calibration-gray: #cecece;
+  --color-gallery-white: #ffffff;
+  --color-studio-mist: #f5f5f7;
+  --color-paper-frost: #fafafc;
+  --color-hairline-silver: #d6d6d6;
+  --color-control-gray: #e6e6e8;
+  --color-ink: #1d1d1f;
+  --color-slate: #707070;
+  --color-steel: #86868b;
+  --color-apple-blue: #0066cc;
+  --color-pricing-blue: #0071e3;
+  --color-launch-orange: #b64400;
 
   /* Typography */
-  --font-pp-neue-machina-plain: 'pp-neue-machina-plain', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-neue-haas-grot-text: 'neue-haas-grot-text', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-display: 'SF Pro Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-text: 'SF Pro Text', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-arial: 'Arial', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-nav: 14px;
-  --leading-nav: 1;
-  --tracking-nav: 0.28px;
-  --text-button-label: 14px;
-  --leading-button-label: 1.2;
-  --tracking-button-label: 0px;
-  --text-body: 16px;
-  --leading-body: 1.5;
-  --tracking-body: -0.16px;
-  --text-body-large: 17px;
-  --leading-body-large: 1.6;
-  --tracking-body-large: -0.17px;
-  --text-editorial-heading: 22px;
-  --leading-editorial-heading: 1.1;
-  --tracking-editorial-heading: -0.22px;
-  --text-media-heading: 28px;
-  --leading-media-heading: 1.11;
-  --tracking-media-heading: 0px;
-  --text-technical-stat: 52px;
-  --leading-technical-stat: 1.11;
-  --tracking-technical-stat: 0px;
-  --text-display: 122px;
-  --leading-display: 1;
-  --tracking-display: -1.22px;
+  --text-global-nav: 12px;
+  --leading-global-nav: 1;
+  --tracking-global-nav: -0.12px;
+  --text-compact-control: 12px;
+  --leading-compact-control: 1.33;
+  --tracking-compact-control: -0.12px;
+  --text-body-small: 14px;
+  --leading-body-small: 1.29;
+  --tracking-body-small: -0.224px;
+  --text-body: 17px;
+  --leading-body: 1.47;
+  --tracking-body: -0.374px;
+  --text-feature-copy: 17px;
+  --leading-feature-copy: 1.24;
+  --tracking-feature-copy: -0.374px;
+  --text-product-nav-title: 19px;
+  --leading-product-nav-title: 1.21;
+  --tracking-product-nav-title: 0.228px;
+  --text-product-kicker: 21px;
+  --leading-product-kicker: 1;
+  --tracking-product-kicker: 0.231px;
+  --text-feature-heading: 40px;
+  --leading-feature-heading: 1;
+  --tracking-feature-heading: 0px;
+  --text-hero-display: 80px;
+  --leading-hero-display: 1.05;
+  --tracking-hero-display: -1.2px;
 
   /* Spacing */
   --spacing-4: 4px;
   --spacing-8: 8px;
+  --spacing-12: 12px;
   --spacing-16: 16px;
   --spacing-20: 20px;
   --spacing-24: 24px;
@@ -354,16 +432,28 @@ Create a minimal Lab White #ffffff contact field with black neue-haas-grot-text 
   --spacing-32: 32px;
   --spacing-40: 40px;
   --spacing-48: 48px;
-  --spacing-56: 56px;
-  --spacing-60: 60px;
+  --spacing-52: 52px;
+  --spacing-64: 64px;
+  --spacing-76: 76px;
   --spacing-80: 80px;
-  --spacing-96: 96px;
+  --spacing-128: 128px;
+  --spacing-144: 144px;
 
   /* Border Radius */
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-3xl: 24px;
-  --radius-3xl-2: 29px;
-  --radius-full: 9999px;
+  --radius-md: 4px;
+  --radius-lg: 10px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --radius-3xl-2: 32px;
+  --radius-3xl-3: 36px;
+  --radius-full: 120px;
+  --radius-full-2: 170px;
+  --radius-full-3: 980px;
+  --radius-full-4: 999px;
+  --radius-full-5: 9999px;
+
+  /* Shadows */
+  --shadow-subtle: rgb(230, 230, 232) 0px 0px 0px 1px;
+  --shadow-subtle-2: rgb(134, 134, 139) 0px 0px 0px 1px;
 }
 ```

@@ -63,14 +63,14 @@
 
 ## Fase 6 — Halaman utama (Commit 6)
 
-- [ ] Buat `app/page.tsx` dashboard sesuai `design.md` buatan Aldino (kalau sudah jadi; sementara pakai PRD §11)
-- [ ] 5 kartu statistik dari `GET /api/dokumen/ringkasan`
-- [ ] Tabel dokumen dengan badge jenis, sisa hari, status, aksi Ubah/Hapus
-- [ ] Form tambah/ubah hybrid sesuai PRD §11.5 (preview + checkbox manual)
-- [ ] Form tambah jenis custom
-- [ ] Filter status, filter jenis, search box
-- [ ] Uji TC-01, TC-09 sampai TC-12 di browser
-- [ ] Commit 6: `feat: halaman utama Next.js (dashboard, tabel, form hybrid)`
+- [x] Buat `app/page.tsx` dashboard sesuai `design.md`
+- [x] 5 kartu statistik dari `GET /api/dokumen/ringkasan`
+- [x] Tabel dokumen dengan badge jenis, sisa hari, status, aksi Ubah/Hapus
+- [x] Form tambah/ubah hybrid sesuai PRD §11.5 (preview OOP + checkbox manual)
+- [x] Form tambah jenis custom
+- [x] Filter status, filter jenis, search box, sorting, pagination
+- [ ] Uji klik interaktif TC-01, TC-09 sampai TC-12 langsung di browser (`next build`, SSR `GET /` 200, API live, dan tampilan dashboard sudah terverifikasi)
+- [x] Commit 6: `feat: halaman utama dashboard dan form dokumen`
 
 ## Fase 7 — Docker (Commit 7)
 
@@ -125,7 +125,7 @@
 | Fase 3 OOP | Selesai (Commit 3: abstract Dokumen, 5 subclass, factory, dan 8 unit test lolos) |
 | Fase 4 API | Selesai (Commit 4: CRUD dokumen, ringkasan Map, jenis custom, dan verifikasi endpoint lolos) |
 | Fase 5 Error + search | Selesai (Commit 5: error 400/404/500, search/filter/sort/pagination, dan TC-03..TC-08 terverifikasi) |
-| Fase 6 UI | Belum mulai |
+| Fase 6 UI | Selesai (Commit 6: halaman utama dashboard, 5 kartu statistik, tabel, dan form hybrid sesuai `design.md`) |
 | Fase 7 Docker | Belum mulai |
 | Fase 8 Pengujian akhir | Belum mulai |
 | Fase 9 Video | Belum mulai |
