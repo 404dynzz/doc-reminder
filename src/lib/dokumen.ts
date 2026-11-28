@@ -1,0 +1,314 @@
+export type StatusDokumen =
+  | "Seumur Hidup"
+  | "Kedaluwarsa"
+  | "Segera Habis"
+  | "Aktif";
+
+export type JenisDokumenKode =
+  | "KTP"
+  | "SIM"
+  | "STNK"
+  | "PASPOR"
+  | "CUSTOM";
+
+const MS_PER_HARI = 86_400_000;
+
+/**
+ * Normalizes a Date to UTC midnight so day-difference checks do not drift
+ * across local timezone offsets.
+ */
+function normalisasiTanggalUtc(tanggal: Date): Date {
+  if (Number.isNaN(tanggal.getTime())) {
+    throw new Error("Format tanggal tidak valid");
+  }
+  return new Date(
+    Date.UTC(tanggal.getUTCFullYear(), tanggal.getUTCMonth(), tanggal.getUTCDate())
+  );
+}
+
+/**
+ * Adds whole years in UTC and clamps Feb 29 to Feb 28 on non-leap years.
+ */
+function tambahTahunUtc(tanggal: Date, tahun: number): Date {
+  const dasar = normalisasiTanggalUtc(tanggal);
+  const targetTahun = dasar.getUTCFullYear() + tahun;
+  const bulan = dasar.getUTCMonth();
+  const hari = dasar.getUTCDate();
+  const hasil = new Date(Date.UTC(targetTahun, bulan, hari));
+  if (hasil.getUTCMonth() !== bulan) {
+    return new Date(Date.UTC(targetTahun, bulan + 1, 0));
+  }
+  return hasil;
+}
+
+function samaTanggalUtc(a: Date, b: Date): boolean {
+  return (
+    normalisasiTanggalUtc(a).getTime() === normalisasiTanggalUtc(b).getTime()
+  );
+}
+
+/**
+ * Abstract base class representing a tracked personal document and its expiry rules.
+ */
+export abstract class Dokumen {
+  protected tanggalHabis: Date | null = null;
+  protected readonly tanggalTerbit: Date | null;
+  protected readonly masaBerlakuTahun: number | null;
+
+  constructor(
+    tanggalTerbit: Date | null = null,
+    masaBerlakuTahun: number | null = null
+  ) {
+    this.tanggalTerbit = tanggalTerbit
+      ? normalisasiTanggalUtc(tanggalTerbit)
+      : null;
+    this.masaBerlakuTahun = masaBerlakuTahun;
+  }
+
+  /**
+   * Initializes protected expiry state from either a validated manual date
+   * or the subclass rule. Called by subclasses after their fields are ready.
+   */
+  protected inisialisasiTanggalHabis(tanggalHabisManual?: Date | null): void {
+    if (tanggalHabisManual !== undefined) {
+      const kandidat = tanggalHabisManual
+        ? normalisasiTanggalUtc(tanggalHabisManual)
+        : null;
+      if (!this.validasiTanggalHabis(kandidat)) {
+        throw new Error(
+          "Tanggal habis manual tidak sesuai aturan masa berlaku dokumen"
+        );
+      }
+      this.tanggalHabis = kandidat;
+      return;
+    }
+
+    this.tanggalHabis = this.hitungTanggalHabis();
+  }
+
+  protected hitungDenganTahun(tahun: number, labelJenis: string): Date {
+    if (!this.tanggalTerbit) {
+      throw new Error(`tanggal_terbit wajib diisi untuk dokumen ${labelJenis}`);
+    }
+    return tambahTahunUtc(this.tanggalTerbit, tahun);
+  }
+
+  protected validasiDenganTahun(
+    tanggalHabis: Date | null,
+    tahunYangDiizinkan: number[]
+  ): boolean {
+    if (!tanggalHabis || !this.tanggalTerbit) {
+      return false;
+    }
+    return tahunYangDiizinkan.some((tahun) =>
+      samaTanggalUtc(tanggalHabis, tambahTahunUtc(this.tanggalTerbit!, tahun))
+    );
+  }
+
+  getTanggalHabis(): Date | null {
+    return this.tanggalHabis ? new Date(this.tanggalHabis.getTime()) : null;
+  }
+
+  setTanggalHabis(tanggalHabis: Date | null): void {
+    const kandidat = tanggalHabis ? normalisasiTanggalUtc(tanggalHabis) : null;
+    if (!this.validasiTanggalHabis(kandidat)) {
+      throw new Error(
+        "Tanggal habis tidak sesuai dengan aturan masa berlaku jenis dokumen"
+      );
+    }
+    this.tanggalHabis = kandidat;
+  }
+
+  hitungSisaHari(hariIni: Date = new Date()): number | null {
+    if (!this.tanggalHabis) {
+      return null;
+    }
+    const target = normalisasiTanggalUtc(this.tanggalHabis).getTime();
+    const sekarang = normalisasiTanggalUtc(hariIni).getTime();
+    return Math.round((target - sekarang) / MS_PER_HARI);
+  }
+
+  tentukanStatus(hariIni: Date = new Date()): StatusDokumen {
+    const sisaHari = this.hitungSisaHari(hariIni);
+    if (sisaHari === null) {
+      return "Seumur Hidup";
+    }
+    if (sisaHari < 0) {
+      return "Kedaluwarsa";
+    }
+    if (sisaHari <= 30) {
+      return "Segera Habis";
+    }
+    return "Aktif";
+  }
+
+  abstract hitungTanggalHabis(): Date | null;
+  abstract validasiTanggalHabis(tanggalHabis: Date | null): boolean;
+}
+
+/**
+ * Indonesian identity card (KTP): valid for life with null expiry date.
+ */
+export class KtpDokumen extends Dokumen {
+  constructor(
+    tanggalTerbit: Date | null = null,
+    tanggalHabisManual?: Date | null
+  ) {
+    super(tanggalTerbit, null);
+    this.inisialisasiTanggalHabis(tanggalHabisManual);
+  }
+
+  hitungTanggalHabis(): Date | null {
+    return null;
+  }
+
+  validasiTanggalHabis(tanggalHabis: Date | null): boolean {
+    return tanggalHabis === null;
+  }
+}
+
+/**
+ * Driver's license (SIM): valid for 5 years from issue date.
+ */
+export class SimDokumen extends Dokumen {
+  private static readonly MASA_BERLAKU = 5;
+
+  constructor(
+    tanggalTerbit: Date | null,
+    tanggalHabisManual?: Date | null
+  ) {
+    super(tanggalTerbit, SimDokumen.MASA_BERLAKU);
+    this.inisialisasiTanggalHabis(tanggalHabisManual);
+  }
+
+  hitungTanggalHabis(): Date | null {
+    return this.hitungDenganTahun(SimDokumen.MASA_BERLAKU, "SIM");
+  }
+
+  validasiTanggalHabis(tanggalHabis: Date | null): boolean {
+    return this.validasiDenganTahun(tanggalHabis, [SimDokumen.MASA_BERLAKU]);
+  }
+}
+
+/**
+ * Vehicle registration (STNK 5-year plate period): valid for 5 years from issue date.
+ */
+export class StnkDokumen extends Dokumen {
+  private static readonly MASA_BERLAKU = 5;
+
+  constructor(
+    tanggalTerbit: Date | null,
+    tanggalHabisManual?: Date | null
+  ) {
+    super(tanggalTerbit, StnkDokumen.MASA_BERLAKU);
+    this.inisialisasiTanggalHabis(tanggalHabisManual);
+  }
+
+  hitungTanggalHabis(): Date | null {
+    return this.hitungDenganTahun(StnkDokumen.MASA_BERLAKU, "STNK");
+  }
+
+  validasiTanggalHabis(tanggalHabis: Date | null): boolean {
+    return this.validasiDenganTahun(tanggalHabis, [StnkDokumen.MASA_BERLAKU]);
+  }
+}
+
+/**
+ * Passport (PASPOR): valid for 5 or 10 years from issue date.
+ */
+export class PasporDokumen extends Dokumen {
+  private static readonly PILIHAN_TAHUN = [5, 10];
+
+  constructor(
+    tanggalTerbit: Date | null,
+    masaBerlakuTahun: number = 5,
+    tanggalHabisManual?: Date | null
+  ) {
+    if (!PasporDokumen.PILIHAN_TAHUN.includes(masaBerlakuTahun)) {
+      throw new Error("Masa berlaku Paspor harus 5 atau 10 tahun");
+    }
+    super(tanggalTerbit, masaBerlakuTahun);
+    this.inisialisasiTanggalHabis(tanggalHabisManual);
+  }
+
+  hitungTanggalHabis(): Date | null {
+    const tahun = this.masaBerlakuTahun ?? 5;
+    if (!PasporDokumen.PILIHAN_TAHUN.includes(tahun)) {
+      throw new Error("Masa berlaku Paspor harus 5 atau 10 tahun");
+    }
+    return this.hitungDenganTahun(tahun, "PASPOR");
+  }
+
+  validasiTanggalHabis(tanggalHabis: Date | null): boolean {
+    return this.validasiDenganTahun(tanggalHabis, PasporDokumen.PILIHAN_TAHUN);
+  }
+}
+
+/**
+ * Custom document type driven by configured validity years or lifetime flag.
+ */
+export class DokumenUmum extends Dokumen {
+  constructor(
+    tanggalTerbit: Date | null,
+    masaBerlakuTahun: number | null = null,
+    tanggalHabisManual?: Date | null
+  ) {
+    if (
+      masaBerlakuTahun !== null &&
+      (!Number.isInteger(masaBerlakuTahun) || masaBerlakuTahun <= 0)
+    ) {
+      throw new Error(
+        "Masa berlaku dokumen custom harus bilangan bulat positif atau null untuk seumur hidup"
+      );
+    }
+    super(tanggalTerbit, masaBerlakuTahun);
+    this.inisialisasiTanggalHabis(tanggalHabisManual);
+  }
+
+  hitungTanggalHabis(): Date | null {
+    if (this.masaBerlakuTahun === null) {
+      return null;
+    }
+    return this.hitungDenganTahun(this.masaBerlakuTahun, "CUSTOM");
+  }
+
+  validasiTanggalHabis(tanggalHabis: Date | null): boolean {
+    if (this.masaBerlakuTahun === null) {
+      return tanggalHabis === null;
+    }
+    return this.validasiDenganTahun(tanggalHabis, [this.masaBerlakuTahun]);
+  }
+}
+
+/**
+ * Instantiates the appropriate Dokumen subclass for a document type.
+ */
+export function createDokumen(
+  jenis: string,
+  tanggalTerbit: Date | null = null,
+  masaBerlakuTahun: number | null = null,
+  tanggalHabisManual?: Date | null
+): Dokumen {
+  const kode = jenis.trim().toUpperCase();
+
+  switch (kode) {
+    case "KTP":
+      return new KtpDokumen(tanggalTerbit, tanggalHabisManual);
+    case "SIM":
+      return new SimDokumen(tanggalTerbit, tanggalHabisManual);
+    case "STNK":
+      return new StnkDokumen(tanggalTerbit, tanggalHabisManual);
+    case "PASPOR":
+      return new PasporDokumen(
+        tanggalTerbit,
+        masaBerlakuTahun ?? 5,
+        tanggalHabisManual
+      );
+    default:
+      return new DokumenUmum(
+        tanggalTerbit,
+        masaBerlakuTahun,
+        tanggalHabisManual
+      );
+  }
+}

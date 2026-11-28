@@ -35,11 +35,11 @@
 
 ## Fase 3 — OOP (Commit 3)
 
-- [ ] Buat `src/lib/dokumen/Dokumen.ts` (abstract, method `hitungSisaHari`, `tentukanStatus`, `hitungTanggalHabis`, `validasiTanggalHabis`)
-- [ ] Buat `KtpDokumen.ts` (null), `SimDokumen.ts` (+5 thn), `StnkDokumen.ts` (+5 thn), `PasporDokumen.ts` (+5/10 thn), `DokumenUmum.ts` (+masa berlaku jenis)
-- [ ] Buat `src/lib/dokumen/factory.ts` (`createDokumen()`)
-- [ ] Uji manual di Node: KTP → null + Seumur Hidup, SIM 2021-12-10 → 2026-12-10, Paspor 7 tahun → ditolak validasi
-- [ ] Commit 3: `feat: class Dokumen dan subkelas KTP/SIM/STNK/Paspor/DokumenUmum (OOP) + factory`
+- [x] Buat `src/lib/dokumen.ts` (`Dokumen` abstract, method `hitungSisaHari`, `tentukanStatus`, `hitungTanggalHabis`, `validasiTanggalHabis`)
+- [x] Buat `KtpDokumen` (null), `SimDokumen` (+5 thn), `StnkDokumen` (+5 thn), `PasporDokumen` (+5/10 thn), `DokumenUmum` (+masa berlaku jenis)
+- [x] Buat `createDokumen()` factory di `src/lib/dokumen.ts`
+- [x] Uji unit di Node: KTP → null + Seumur Hidup, SIM 2021-12-10 → 2026-12-10, Paspor 7 tahun → ditolak validasi (`npm test` 8/8 lolos)
+- [x] Commit 3: `feat: class OOP Dokumen dan subclass per jenis`
 
 ## Fase 4 — REST API (Commit 4)
 
@@ -122,7 +122,7 @@
 | Fase 0 Persiapan | Selesai (repo GitHub, kelas di README, Node.js & Docker terverifikasi; catatan: file Starter Pack terpisah tidak ada di folder) |
 | Fase 1 Init | Selesai (Commit 1 sudah di-push ke GitHub) |
 | Fase 2 Prisma + seeder | Selesai (Commit 2: schema, migrasi init, dan seeder data fiktif terverifikasi) |
-| Fase 3 OOP | Belum mulai |
+| Fase 3 OOP | Selesai (Commit 3: abstract Dokumen, 5 subclass, factory, dan 8 unit test lolos) |
 | Fase 4 API | Belum mulai |
 | Fase 5 Error + search | Belum mulai |
 | Fase 6 UI | Belum mulai |
