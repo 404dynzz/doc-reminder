@@ -1,6 +1,10 @@
-import type { Dokumen as DokumenRow, JenisDokumen } from "@prisma/client";
+import type {
+  Dokumen as DokumenRow,
+  JenisDokumen,
+  Prisma,
+} from "@prisma/client";
 import { createDokumen, type StatusDokumen } from "./dokumen";
-import { ValidationError } from "./api-response";
+import { type PaginationMeta, ValidationError } from "./api-response";
 import { prisma } from "./prisma";
 
 export type DokumenWithJenis = DokumenRow & {
@@ -163,6 +167,200 @@ export interface DokumenPayload {
   nomorDokumen: string;
   tanggalTerbit: Date | null;
   tanggalHabis: Date | null;
+}
+
+export type SortDokumenOption =
+  | "id_asc"
+  | "id_desc"
+  | "sisa_hari_asc"
+  | "sisa_hari_desc";
+
+export interface DokumenQueryParams {
+  search: string;
+  status: StatusDokumen | null;
+  jenis: string | null;
+  sort: SortDokumenOption;
+  page: number;
+  limit: number;
+}
+
+const STATUS_QUERY_MAP = new Map<string, StatusDokumen>([
+  ["aktif", "Aktif"],
+  ["segera-habis", "Segera Habis"],
+  ["segera habis", "Segera Habis"],
+  ["kedaluwarsa", "Kedaluwarsa"],
+  ["seumur-hidup", "Seumur Hidup"],
+  ["seumur hidup", "Seumur Hidup"],
+]);
+
+const SORT_QUERY_MAP = new Map<string, SortDokumenOption>([
+  ["id", "id_asc"],
+  ["id:asc", "id_asc"],
+  ["id_asc", "id_asc"],
+  ["id:desc", "id_desc"],
+  ["id_desc", "id_desc"],
+  ["terbaru", "id_desc"],
+  ["sisa_hari", "sisa_hari_asc"],
+  ["sisa_hari:asc", "sisa_hari_asc"],
+  ["sisa_hari_asc", "sisa_hari_asc"],
+  ["sisa_hari:desc", "sisa_hari_desc"],
+  ["sisa_hari_desc", "sisa_hari_desc"],
+]);
+
+const JENIS_KODE_SET = new Set(["KTP", "SIM", "STNK", "PASPOR", "CUSTOM"]);
+
+function parsePositiveIntParam(
+  raw: string | null,
+  name: string,
+  defaultValue: number,
+  maxValue?: number
+): number {
+  if (raw === null || raw.trim() === "") {
+    return defaultValue;
+  }
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    throw new ValidationError(`${name} harus berupa bilangan bulat positif`);
+  }
+  const value = Number(trimmed);
+  if (!Number.isSafeInteger(value) || value <= 0) {
+    throw new ValidationError(`${name} harus lebih besar dari 0`);
+  }
+  if (maxValue !== undefined && value > maxValue) {
+    throw new ValidationError(`${name} maksimal ${maxValue}`);
+  }
+  return value;
+}
+
+export function parseDokumenQueryParams(
+  searchParams: URLSearchParams
+): DokumenQueryParams {
+  const search = (searchParams.get("search") ?? "").trim();
+
+  const rawStatus = (searchParams.get("status") ?? "").trim().toLowerCase();
+  let status: StatusDokumen | null = null;
+  if (rawStatus && rawStatus !== "semua") {
+    const mapped = STATUS_QUERY_MAP.get(rawStatus);
+    if (!mapped) {
+      throw new ValidationError(
+        "Parameter status tidak valid (gunakan: semua, aktif, segera-habis, kedaluwarsa, seumur-hidup)"
+      );
+    }
+    status = mapped;
+  }
+
+  const rawJenis = (searchParams.get("jenis") ?? "").trim();
+  const jenis =
+    rawJenis && rawJenis.toLowerCase() !== "semua" ? rawJenis : null;
+
+  const rawSort = (searchParams.get("sort") ?? "").trim().toLowerCase();
+  let sort: SortDokumenOption =
+    status === "Segera Habis" ? "sisa_hari_asc" : "id_asc";
+  if (rawSort) {
+    const mappedSort = SORT_QUERY_MAP.get(rawSort);
+    if (!mappedSort) {
+      throw new ValidationError(
+        "Parameter sort tidak valid (gunakan: id, id:desc, sisa_hari, sisa_hari:desc)"
+      );
+    }
+    sort = mappedSort;
+  }
+
+  const page = parsePositiveIntParam(searchParams.get("page"), "page", 1);
+  const limit = parsePositiveIntParam(
+    searchParams.get("limit"),
+    "limit",
+    10,
+    100
+  );
+
+  return { search, status, jenis, sort, page, limit };
+}
+
+export function buildDokumenPrismaWhere(
+  params: Pick<DokumenQueryParams, "search" | "jenis">
+): Prisma.DokumenWhereInput {
+  const conditions: Prisma.DokumenWhereInput[] = [];
+
+  if (params.search) {
+    conditions.push({
+      OR: [
+        { namaDokumen: { contains: params.search, mode: "insensitive" } },
+        { nomorDokumen: { contains: params.search, mode: "insensitive" } },
+      ],
+    });
+  }
+
+  if (params.jenis) {
+    const upper = params.jenis.toUpperCase();
+    if (JENIS_KODE_SET.has(upper)) {
+      conditions.push({ jenis: upper });
+    } else {
+      conditions.push({
+        jenisDokumen: {
+          nama: { equals: params.jenis, mode: "insensitive" },
+        },
+      });
+    }
+  }
+
+  return conditions.length > 0 ? { AND: conditions } : {};
+}
+
+function bandingkanSisaHari(
+  a: number | null,
+  b: number | null,
+  arah: "asc" | "desc"
+): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return arah === "asc" ? a - b : b - a;
+}
+
+export function filterDanUrutkanDokumen(
+  items: DokumenResponseItem[],
+  options: { status: StatusDokumen | null; sort: SortDokumenOption }
+): DokumenResponseItem[] {
+  const filtered = options.status
+    ? items.filter((item) => item.status === options.status)
+    : [...items];
+
+  filtered.sort((a, b) => {
+    switch (options.sort) {
+      case "sisa_hari_asc":
+        return bandingkanSisaHari(a.sisa_hari, b.sisa_hari, "asc") || a.id - b.id;
+      case "sisa_hari_desc":
+        return bandingkanSisaHari(a.sisa_hari, b.sisa_hari, "desc") || a.id - b.id;
+      case "id_desc":
+        return b.id - a.id;
+      case "id_asc":
+      default:
+        return a.id - b.id;
+    }
+  });
+
+  return filtered;
+}
+
+export function paginasiDokumen(
+  items: DokumenResponseItem[],
+  page: number,
+  limit: number
+): { data: DokumenResponseItem[]; meta: PaginationMeta } {
+  const total = items.length;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const offset = (page - 1) * limit;
+
+  return {
+    data: items.slice(offset, offset + limit),
+    meta: {
+      total,
+      page,
+      limit,
+      total_pages: totalPages,
+    },
+  };
 }
 
 export async function validateAndBuildDokumenPayload(

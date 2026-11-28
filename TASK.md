@@ -54,12 +54,12 @@
 
 ## Fase 5 — Error handling + search/filter/sorting (Commit 5)
 
-- [ ] Bungkus semua Route Handler dengan try-catch, kembalikan 500 JSON saat database mati
-- [ ] Implementasi query `?search=&status=&jenis=&page=&limit=` di GET `/api/dokumen`
-- [ ] Sorting Segera Habis dari sisa hari terkecil
-- [ ] Uji TC-03 sampai TC-08 (lihat PRD §17)
-- [ ] Uji 500: `docker compose stop db` lalu GET, pastikan 500 dan tidak crash, lalu `docker compose start db`
-- [ ] Commit 5: `feat: error handling try-catch (400/404/500) + search/filter/sorting`
+- [x] Bungkus semua Route Handler dengan try-catch, kembalikan 500 JSON saat database mati
+- [x] Implementasi query `?search=&status=&jenis=&page=&limit=` di GET `/api/dokumen`
+- [x] Sorting Segera Habis dari sisa hari terkecil
+- [x] Uji TC-03 sampai TC-08 (lihat PRD §17)
+- [x] Uji 500: `docker compose stop db` lalu GET, pastikan 500 dan tidak crash, lalu `docker compose start db`
+- [x] Commit 5: `feat: error handling, search, filter, sorting dan pagination`
 
 ## Fase 6 — Halaman utama (Commit 6)
 
@@ -124,7 +124,7 @@
 | Fase 2 Prisma + seeder | Selesai (Commit 2: schema, migrasi init, dan seeder data fiktif terverifikasi) |
 | Fase 3 OOP | Selesai (Commit 3: abstract Dokumen, 5 subclass, factory, dan 8 unit test lolos) |
 | Fase 4 API | Selesai (Commit 4: CRUD dokumen, ringkasan Map, jenis custom, dan verifikasi endpoint lolos) |
-| Fase 5 Error + search | Belum mulai |
+| Fase 5 Error + search | Selesai (Commit 5: error 400/404/500, search/filter/sort/pagination, dan TC-03..TC-08 terverifikasi) |
 | Fase 6 UI | Belum mulai |
 | Fase 7 Docker | Belum mulai |
 | Fase 8 Pengujian akhir | Belum mulai |

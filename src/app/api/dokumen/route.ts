@@ -1,44 +1,38 @@
 import type { NextRequest } from "next/server";
 import { handleApiError, ok, parseJsonObject } from "@/lib/api-response";
-import { type StatusDokumen } from "@/lib/dokumen";
 import {
+  buildDokumenPrismaWhere,
+  filterDanUrutkanDokumen,
   formatDokumenItem,
+  paginasiDokumen,
+  parseDokumenQueryParams,
   validateAndBuildDokumenPayload,
 } from "@/lib/dokumen-service";
 import { prisma } from "@/lib/prisma";
 
-const STATUS_QUERY_MAP = new Map<string, StatusDokumen>([
-  ["aktif", "Aktif"],
-  ["segera-habis", "Segera Habis"],
-  ["segera habis", "Segera Habis"],
-  ["kedaluwarsa", "Kedaluwarsa"],
-  ["seumur-hidup", "Seumur Hidup"],
-  ["seumur hidup", "Seumur Hidup"],
-]);
-
 export async function GET(request: NextRequest) {
   try {
+    const query = parseDokumenQueryParams(request.nextUrl.searchParams);
+    const where = buildDokumenPrismaWhere(query);
+
     const rows = await prisma.dokumen.findMany({
+      where,
       include: { jenisDokumen: true },
       orderBy: { id: "asc" },
     });
 
-    let items = rows.map(formatDokumenItem);
+    const formatted = rows.map(formatDokumenItem);
+    const filteredAndSorted = filterDanUrutkanDokumen(formatted, {
+      status: query.status,
+      sort: query.sort,
+    });
+    const paginated = paginasiDokumen(
+      filteredAndSorted,
+      query.page,
+      query.limit
+    );
 
-    const statusParam = request.nextUrl.searchParams.get("status");
-    if (statusParam) {
-      const targetStatus = STATUS_QUERY_MAP.get(
-        statusParam.trim().toLowerCase()
-      );
-      if (targetStatus) {
-        items = items.filter((item) => item.status === targetStatus);
-        if (targetStatus === "Segera Habis") {
-          items.sort((a, b) => (a.sisa_hari ?? 0) - (b.sisa_hari ?? 0));
-        }
-      }
-    }
-
-    return ok(items);
+    return ok(paginated.data, 200, paginated.meta);
   } catch (error) {
     return handleApiError(error);
   }

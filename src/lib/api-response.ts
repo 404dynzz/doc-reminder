@@ -1,4 +1,12 @@
+import { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
+
+export interface PaginationMeta {
+  total: number;
+  page: number;
+  limit: number;
+  total_pages: number;
+}
 
 export class ValidationError extends Error {
   readonly code = "VALIDATION_ERROR";
@@ -20,7 +28,10 @@ export class NotFoundError extends Error {
   }
 }
 
-export function ok<T>(data: T, status = 200) {
+export function ok<T>(data: T, status = 200, meta?: PaginationMeta) {
+  if (meta) {
+    return NextResponse.json({ success: true, data, meta }, { status });
+  }
   return NextResponse.json({ success: true, data }, { status });
 }
 
@@ -53,6 +64,14 @@ export function handleApiError(error: unknown) {
   }
   if (error instanceof SyntaxError) {
     return fail("VALIDATION_ERROR", "Body JSON tidak valid", 400);
+  }
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2025") {
+      return fail("NOT_FOUND", "Data tidak ditemukan", 404);
+    }
+    if (error.code === "P2002") {
+      return fail("VALIDATION_ERROR", "Data duplikat sudah ada", 400);
+    }
   }
 
   console.error("API error:", error);
