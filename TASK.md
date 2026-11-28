@@ -74,13 +74,13 @@
 
 ## Fase 7 — Docker (Commit 7)
 
-- [ ] Buat `Dockerfile` multi-stage Node 20-alpine (lihat PRD §14.1)
-- [ ] Buat `docker-compose.yml` app + db postgres:16-alpine, healthcheck, volume `pgdata` (lihat PRD §14.2)
-- [ ] Uji `docker build -t doc-reminder .` tanpa error
-- [ ] Uji `docker compose up --build` tanpa error, buka `http://localhost:3000` dan `/api/dokumen`
-- [ ] Uji migrasi dan seeder di dalam Docker
-- [ ] Update README final: cara jalan Docker, link repo, tempat link video
-- [ ] Commit 7: `chore: Dockerfile + docker-compose.yml (app + PostgreSQL) + README final`
+- [x] Buat `Dockerfile` multi-stage Node 20-alpine (lihat PRD §14.1)
+- [x] Buat `docker-compose.yml` app + db postgres:16-alpine, healthcheck, volume `pgdata` (lihat PRD §14.2)
+- [x] Uji `docker build -t doc-reminder .` tanpa error
+- [x] Uji `docker compose up --build` tanpa error, buka `http://localhost:3000` dan `/api/dokumen`
+- [x] Uji migrasi dan seeder di dalam Docker
+- [x] Update README final: cara jalan Docker, link repo, tempat link video
+- [x] Commit 7: `chore: Dockerfile dan docker-compose app plus db`
 
 ## Fase 8 — Pengujian akhir (sebelum video)
 
@@ -126,7 +126,7 @@
 | Fase 4 API | Selesai (Commit 4: CRUD dokumen, ringkasan Map, jenis custom, dan verifikasi endpoint lolos) |
 | Fase 5 Error + search | Selesai (Commit 5: error 400/404/500, search/filter/sort/pagination, dan TC-03..TC-08 terverifikasi) |
 | Fase 6 UI | Selesai (Commit 6: halaman utama dashboard, 5 kartu statistik, tabel, dan form hybrid sesuai `design.md`) |
-| Fase 7 Docker | Belum mulai |
+| Fase 7 Docker | Selesai (Commit 7: Dockerfile multi-stage Node 20-alpine, docker-compose.yml app + PostgreSQL, dan README Docker final) |
 | Fase 8 Pengujian akhir | Belum mulai |
 | Fase 9 Video | Belum mulai |
 | Fase 10 Animasi (opsional) | Belum diputuskan |

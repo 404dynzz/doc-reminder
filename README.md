@@ -8,7 +8,7 @@ Aplikasi pencatat dan pengingat masa berlaku KTP, SIM, STNK, Paspor, serta jenis
 
 ## Tentang proyek
 
-DocReminder dibuat untuk mencatat dokumen penting dan memantau masa berlakunya dalam satu daftar tanpa perlu login. Tanggal habis, sisa hari, dan status dihitung otomatis dari aturan tiap jenis dokumen, jadi dokumen yang hampir habis atau sudah kedaluwarsa langsung kelihatan.
+DocReminder dipakai untuk mencatat dokumen penting dan memantau masa berlakunya dalam satu daftar tanpa login. Tanggal habis, sisa hari, dan status dihitung otomatis oleh subclass OOP dari aturan tiap jenis dokumen, jadi dokumen yang hampir habis atau sudah kedaluwarsa langsung kelihatan.
 
 Status dokumen dibagi menjadi Aktif, Segera Habis (H-30 dan H-7), Kedaluwarsa, dan Seumur Hidup (khusus KTP atau dokumen custom seumur hidup). Semua data contoh yang dipakai di proyek ini bersifat fiktif.
 
@@ -16,22 +16,32 @@ Status dokumen dibagi menjadi Aktif, Segera Habis (H-30 dan H-7), Kedaluwarsa, d
 
 Next.js (App Router, TypeScript), Tailwind CSS, Prisma ORM, PostgreSQL 16, dan Docker.
 
-## Menjalankan secara lokal
-
-```bash
-npm install
-npm run dev
-```
-
-Setelah server jalan, buka `http://localhost:3000`.
-
 ## Menjalankan dengan Docker
 
 ```bash
 docker compose up --build
 ```
 
-Buka `http://localhost:3000` untuk halaman utama dan `http://localhost:3000/api/dokumen` untuk melihat respons API.
+Untuk mengisi 4 jenis bawaan dan 5 dokumen contoh fiktif pertama kali di dalam container:
+
+```bash
+docker compose exec app npx prisma db seed
+```
+
+Setelah container berjalan, buka `http://localhost:3000` untuk dashboard utama dan `http://localhost:3000/api/dokumen` untuk melihat respons JSON dari API.
+
+Jika ingin menghentikan container tanpa menghapus isi database (`pgdata`), gunakan `docker compose down` atau `docker compose stop`.
+
+## Menjalankan secara lokal (tanpa container app)
+
+```bash
+npm install
+npx prisma migrate dev
+npx prisma db seed
+npm run dev
+```
+
+Setelah server jalan, buka `http://localhost:3000`.
 
 ## Tautan
 
