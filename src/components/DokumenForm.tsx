@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   hitungPreviewTanggalHabis,
   type DokumenItem,
@@ -10,8 +11,9 @@ import {
 interface DokumenFormProps {
   jenisList: JenisDokumenItem[];
   editingItem: DokumenItem | null;
-  onSuccess: () => void;
-  onCancel: () => void;
+  onSuccess: (saved: DokumenItem) => void;
+  cancelHref?: string;
+  onCancel?: () => void;
 }
 
 function resolveInitialMasaBerlaku(
@@ -41,6 +43,7 @@ export function DokumenForm({
   jenisList,
   editingItem,
   onSuccess,
+  cancelHref,
   onCancel,
 }: DokumenFormProps) {
   const defaultJenis = editingItem
@@ -66,16 +69,6 @@ export function DokumenForm({
   );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        onCancel();
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onCancel]);
 
   const selectedJenis = jenisList.find((j) => j.id === jenisId);
   const jenisKode = selectedJenis
@@ -160,7 +153,7 @@ export function DokumenForm({
         return;
       }
 
-      onSuccess();
+      onSuccess(json.data as DokumenItem);
     } catch {
       setErrorMessage("Tidak dapat menghubungi server saat menyimpan dokumen.");
     } finally {
@@ -171,27 +164,18 @@ export function DokumenForm({
   return (
     <section
       aria-labelledby="dokumen-form-heading"
-      className="rounded-[28px] bg-studio-mist p-6 sm:p-8"
+      className="rounded-[24px] sm:rounded-[28px] bg-studio-mist p-5 sm:p-8"
     >
-      <div className="flex items-center justify-between gap-4 pb-5 border-b border-hairline-silver">
-        <div>
-          <h2
-            id="dokumen-form-heading"
-            className="font-[family-name:var(--font-display)] text-[24px] leading-[1.14] font-semibold text-ink"
-          >
-            {editingItem ? "Ubah Dokumen" : "Tambah Dokumen"}
-          </h2>
-          <p className="mt-1 text-[14px] tracking-[-0.224px] text-slate">
-            Tanggal habis dihitung otomatis oleh subclass OOP atau bisa diisi manual untuk divalidasi server.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="min-h-[44px] px-5 rounded-full border border-steel text-[13px] font-normal text-ink hover:border-ink transition-colors"
+      <div className="pb-5 border-b border-hairline-silver">
+        <h2
+          id="dokumen-form-heading"
+          className="font-[family-name:var(--font-display)] text-[22px] sm:text-[24px] leading-[1.14] font-semibold text-ink"
         >
-          Tutup
-        </button>
+          {editingItem ? "Ubah Data Dokumen" : "Data Dokumen"}
+        </h2>
+        <p className="mt-1 text-[14px] tracking-[-0.224px] text-slate">
+          Tanggal habis dihitung otomatis oleh subclass OOP atau bisa diisi manual untuk divalidasi server.
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
@@ -271,29 +255,33 @@ export function DokumenForm({
 
           {!isSeumurHidup ? (
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="dokumen-masa-berlaku"
-                className="text-[13px] font-medium tracking-[-0.12px] text-ink"
-              >
-                Masa Berlaku Tahun
-              </label>
               {isPaspor ? (
-                <select
-                  id="dokumen-masa-berlaku"
-                  value={masaBerlakuTahun}
-                  onChange={(e) => setMasaBerlakuTahun(e.target.value)}
-                  className="w-full min-h-[44px] bg-gallery-white rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-pricing-blue"
-                >
-                  <option value="5">5 Tahun</option>
-                  <option value="10">10 Tahun</option>
-                </select>
+                <>
+                  <label
+                    htmlFor="dokumen-masa-berlaku"
+                    className="text-[13px] font-medium tracking-[-0.12px] text-ink"
+                  >
+                    Masa Berlaku Tahun
+                  </label>
+                  <select
+                    id="dokumen-masa-berlaku"
+                    value={masaBerlakuTahun}
+                    onChange={(e) => setMasaBerlakuTahun(e.target.value)}
+                    className="w-full min-h-[44px] bg-gallery-white rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-pricing-blue"
+                  >
+                    <option value="5">5 Tahun</option>
+                    <option value="10">10 Tahun</option>
+                  </select>
+                </>
               ) : (
-                <div
-                  id="dokumen-masa-berlaku"
-                  className="min-h-[44px] px-5 rounded-[980px] bg-gallery-white border border-hairline-silver flex items-center text-[14px] text-slate"
-                >
-                  {activeMasaBerlaku} Tahun (sesuai aturan jenis)
-                </div>
+                <>
+                  <span className="text-[13px] font-medium tracking-[-0.12px] text-ink">
+                    Masa Berlaku Tahun
+                  </span>
+                  <div className="min-h-[44px] px-5 rounded-[980px] bg-gallery-white border border-hairline-silver flex items-center text-[14px] text-slate">
+                    {activeMasaBerlaku} Tahun (sesuai aturan jenis)
+                  </div>
+                </>
               )}
             </div>
           ) : null}
@@ -302,8 +290,8 @@ export function DokumenForm({
             <span className="text-[13px] font-medium tracking-[-0.12px] text-ink">
               Preview Tanggal Habis (OOP)
             </span>
-            <div className="min-h-[44px] px-5 rounded-[980px] bg-gallery-white border border-hairline-silver flex items-center text-[14px]">
-              <span className="text-slate mr-2">Preview:</span>
+            <div className="min-h-[44px] px-5 rounded-[20px] bg-gallery-white border border-hairline-silver flex items-center text-[14px] tabular-nums">
+              <span className="text-slate mr-2">Hasil hitung:</span>
               <span className="font-semibold text-ink">
                 {previewText ?? "Isi tanggal terbit"}
               </span>
@@ -315,16 +303,27 @@ export function DokumenForm({
           <div className="flex flex-col gap-4 pt-1">
             <label
               htmlFor="dokumen-manual-toggle"
-              className="inline-flex items-center gap-3 min-h-[44px] w-fit text-[14px] text-ink"
+              className={`flex items-start gap-3.5 min-h-[48px] w-full sm:w-fit rounded-[16px] px-4 py-3 border transition-colors cursor-pointer ${
+                isManualTanggalHabis
+                  ? "bg-gallery-white border-pricing-blue ring-1 ring-pricing-blue/30"
+                  : "bg-gallery-white border-hairline-silver hover:border-steel"
+              }`}
             >
               <input
                 id="dokumen-manual-toggle"
                 type="checkbox"
                 checked={isManualTanggalHabis}
                 onChange={(e) => setIsManualTanggalHabis(e.target.checked)}
-                className="h-4 w-4 accent-pricing-blue"
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-2 border-steel accent-pricing-blue cursor-pointer"
               />
-              <span>Saya tahu tanggal habisnya (edit manual)</span>
+              <span className="flex flex-col">
+                <span className="text-[14px] font-medium text-ink leading-[1.3]">
+                  Saya tahu tanggal habisnya (edit manual)
+                </span>
+                <span className="mt-0.5 text-[12px] text-slate leading-[1.35]">
+                  Centang jika ingin mengisi tanggal habis sendiri tanpa hitungan otomatis.
+                </span>
+              </span>
             </label>
 
             {isManualTanggalHabis ? (
@@ -368,13 +367,23 @@ export function DokumenForm({
                 ? "Simpan Perubahan"
                 : "Simpan Dokumen"}
           </button>
-          <button
-            type="button"
-            onClick={onCancel}
-            className="min-h-[44px] px-6 rounded-full bg-transparent text-ink text-[14px] font-normal border border-steel hover:border-ink transition-colors"
-          >
-            Batal
-          </button>
+
+          {cancelHref ? (
+            <Link
+              href={cancelHref}
+              className="min-h-[44px] px-6 rounded-full bg-transparent text-ink text-[14px] font-normal border border-steel hover:border-ink transition-colors inline-flex items-center"
+            >
+              Batal
+            </Link>
+          ) : onCancel ? (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="min-h-[44px] px-6 rounded-full bg-transparent text-ink text-[14px] font-normal border border-steel hover:border-ink transition-colors"
+            >
+              Batal
+            </button>
+          ) : null}
         </div>
       </form>
     </section>

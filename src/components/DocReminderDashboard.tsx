@@ -1,15 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import type {
   DokumenItem,
-  JenisDokumenItem,
   PaginationMetaData,
   RingkasanData,
 } from "@/lib/format-ui";
 import { RingkasanRail } from "./RingkasanRail";
-import { DokumenForm } from "./DokumenForm";
-import { JenisCustomForm } from "./JenisCustomForm";
 import { DokumenTable } from "./DokumenTable";
 
 const EMPTY_RINGKASAN: RingkasanData = {
@@ -27,11 +25,19 @@ const DEFAULT_META: PaginationMetaData = {
   total_pages: 1,
 };
 
+const NOTICE_MESSAGES: Record<string, string> = {
+  ditambah: "Dokumen baru berhasil ditambahkan.",
+  dihapus: "Dokumen berhasil dihapus.",
+};
+
 export function DocReminderDashboard() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const noticeKey = searchParams.get("pesan") ?? "";
+
   const [items, setItems] = useState<DokumenItem[]>([]);
   const [meta, setMeta] = useState<PaginationMetaData>(DEFAULT_META);
   const [ringkasan, setRingkasan] = useState<RingkasanData>(EMPTY_RINGKASAN);
-  const [jenisList, setJenisList] = useState<JenisDokumenItem[]>([]);
 
   const [loadingDocs, setLoadingDocs] = useState(true);
   const [loadingRingkasan, setLoadingRingkasan] = useState(true);
@@ -43,12 +49,9 @@ export function DocReminderDashboard() {
   const [sortOrder, setSortOrder] = useState("");
   const [page, setPage] = useState(1);
   const [refreshTick, setRefreshTick] = useState(0);
+  const [localBanner, setLocalBanner] = useState<string | null>(null);
 
-  const [activePanel, setActivePanel] = useState<"none" | "dokumen" | "jenis">(
-    "none"
-  );
-  const [editingItem, setEditingItem] = useState<DokumenItem | null>(null);
-  const [bannerMessage, setBannerMessage] = useState<string | null>(null);
+  const activeBanner = localBanner ?? NOTICE_MESSAGES[noticeKey] ?? null;
 
   const loadDokumen = useCallback(async () => {
     const params = new URLSearchParams();
@@ -70,26 +73,10 @@ export function DocReminderDashboard() {
     };
   }, [search, statusFilter, jenisFilter, sortOrder, page]);
 
-  const loadRingkasanAndJenis = useCallback(async () => {
-    const [ringkasanRes, jenisRes] = await Promise.all([
-      fetch("/api/dokumen/ringkasan"),
-      fetch("/api/jenis-dokumen"),
-    ]);
-    const [ringkasanJson, jenisJson] = await Promise.all([
-      ringkasanRes.json(),
-      jenisRes.json(),
-    ]);
-
-    return {
-      ringkasan:
-        ringkasanRes.ok && ringkasanJson.success
-          ? (ringkasanJson.data as RingkasanData)
-          : null,
-      jenisList:
-        jenisRes.ok && jenisJson.success
-          ? (jenisJson.data as JenisDokumenItem[])
-          : null,
-    };
+  const loadRingkasan = useCallback(async () => {
+    const res = await fetch("/api/dokumen/ringkasan");
+    const json = await res.json();
+    return res.ok && json.success ? (json.data as RingkasanData) : null;
   }, []);
 
   useEffect(() => {
@@ -119,11 +106,10 @@ export function DocReminderDashboard() {
 
   useEffect(() => {
     let active = true;
-    loadRingkasanAndJenis()
+    loadRingkasan()
       .then((result) => {
-        if (!active) return;
-        if (result.ringkasan) setRingkasan(result.ringkasan);
-        if (result.jenisList) setJenisList(result.jenisList);
+        if (!active || !result) return;
+        setRingkasan(result);
       })
       .finally(() => {
         if (active) setLoadingRingkasan(false);
@@ -131,7 +117,7 @@ export function DocReminderDashboard() {
     return () => {
       active = false;
     };
-  }, [loadRingkasanAndJenis, refreshTick]);
+  }, [loadRingkasan, refreshTick]);
 
   function triggerReloadDocs() {
     setLoadingDocs(true);
@@ -146,42 +132,6 @@ export function DocReminderDashboard() {
     setRefreshTick((t) => t + 1);
   }
 
-  function handleOpenCreateDokumen() {
-    setEditingItem(null);
-    setBannerMessage(null);
-    setActivePanel("dokumen");
-  }
-
-  function handleOpenEditDokumen(item: DokumenItem) {
-    setEditingItem(item);
-    setBannerMessage(null);
-    setActivePanel("dokumen");
-  }
-
-  function handleOpenJenisBaru() {
-    setEditingItem(null);
-    setBannerMessage(null);
-    setActivePanel("jenis");
-  }
-
-  function handleDokumenSaved() {
-    const wasEditing = Boolean(editingItem);
-    setActivePanel("none");
-    setEditingItem(null);
-    setBannerMessage(
-      wasEditing
-        ? "Perubahan dokumen berhasil disimpan."
-        : "Dokumen baru berhasil ditambahkan."
-    );
-    refreshAll();
-  }
-
-  function handleJenisSaved(created: JenisDokumenItem) {
-    setActivePanel("none");
-    setBannerMessage(`Jenis dokumen "${created.nama}" berhasil ditambahkan.`);
-    refreshAll();
-  }
-
   async function handleDeleteDokumen(id: number) {
     const res = await fetch(`/api/dokumen/${id}`, { method: "DELETE" });
     const json = await res.json();
@@ -189,8 +139,15 @@ export function DocReminderDashboard() {
       setDocsError(json?.error?.message ?? "Gagal menghapus dokumen.");
       return;
     }
-    setBannerMessage("Dokumen berhasil dihapus.");
+    setLocalBanner("Dokumen berhasil dihapus.");
     refreshAll();
+  }
+
+  function handleDismissBanner() {
+    setLocalBanner(null);
+    if (noticeKey) {
+      router.replace("/", { scroll: false });
+    }
   }
 
   function handleResetFilters() {
@@ -206,244 +163,182 @@ export function DocReminderDashboard() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-gallery-white text-ink">
-      {/* Product Local Navigation */}
-      <header className="border-b border-hairline-silver bg-gallery-white">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 min-h-[64px] py-3 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-[family-name:var(--font-display)] text-[19px] leading-[1.21] tracking-[0.228px] font-semibold text-ink">
-              DocReminder
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleOpenJenisBaru}
-              className="min-h-[44px] px-5 rounded-full bg-transparent text-ink text-[13px] font-normal border border-steel hover:border-ink transition-colors"
-            >
-              + Jenis Baru
-            </button>
-            <button
-              type="button"
-              onClick={handleOpenCreateDokumen}
-              className="min-h-[44px] px-6 rounded-full bg-pricing-blue text-gallery-white text-[13px] leading-[1.33] tracking-[-0.12px] font-medium hover:opacity-95 transition-opacity"
-            >
-              + Tambah Dokumen
-            </button>
-          </div>
+    <>
+      <section className="bg-paper border-b border-hairline-silver py-6 sm:py-8">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
+          <p className="text-[11px] uppercase tracking-[0.16em] font-semibold text-accent-ink mb-2">
+            Dashboard Pengingat Dokumen
+          </p>
+          <h1 className="font-[family-name:var(--font-display)] text-[28px] sm:text-[38px] leading-[1.08] tracking-[-0.04em] font-semibold text-ink">
+            Pantau Masa Berlaku Dokumen
+          </h1>
+          <p className="mt-2 text-[14px] sm:text-[15px] leading-[1.5] text-slate max-w-2xl">
+            Ringkasan KTP, SIM, STNK, Paspor, serta kategori custom dalam satu tempat dengan hitungan sisa hari otomatis.
+          </p>
         </div>
-      </header>
+      </section>
 
-      <main className="flex-1">
-        {/* Hero Product Stage (Gallery White) */}
-        <section className="bg-gallery-white py-10 sm:py-14">
-          <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-            <p className="font-[family-name:var(--font-display)] text-[19px] sm:text-[21px] leading-[1.1] tracking-[0.231px] font-semibold text-ink">
-              Pengingat Masa Berlaku Dokumen
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[36px] sm:text-[52px] lg:text-[64px] leading-[1.05] tracking-[-1.2px] font-semibold text-ink max-w-4xl">
-              KTP, SIM, STNK, dan Paspor terpantau sebelum habis.
-            </h1>
-            <p className="mt-4 text-[17px] leading-[1.47] tracking-[-0.374px] text-slate max-w-2xl">
-              Catat dokumen pribadi dalam satu daftar lokal tanpa login. Sistem menghitung tanggal habis, sisa hari, dan status secara otomatis.
-            </p>
-          </div>
-        </section>
+      <RingkasanRail
+        ringkasan={ringkasan}
+        loading={loadingRingkasan}
+        activeStatus={statusFilter}
+        onSelectStatus={(nextStatus) => {
+          setStatusFilter(nextStatus);
+          setPage(1);
+        }}
+      />
 
-        {/* Highlights Stage: 5 Statistik (Studio Mist #f5f5f7) */}
-        <RingkasanRail
-          ringkasan={ringkasan}
-          loading={loadingRingkasan}
-          activeStatus={statusFilter}
-          onSelectStatus={(nextStatus) => {
-            setStatusFilter(nextStatus);
-            setPage(1);
-          }}
-        />
-
-        {/* Workspace & Daftar Dokumen (Gallery White) */}
-        <section
-          aria-labelledby="daftar-dokumen-heading"
-          className="bg-gallery-white py-12 sm:py-16"
-        >
-          <div className="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col gap-8">
-            {bannerMessage ? (
-              <div
-                role="status"
-                className="rounded-[20px] bg-studio-mist px-6 py-4 flex items-center justify-between gap-4 text-[14px] text-ink"
+      <section
+        id="daftar-dokumen-heading-section"
+        aria-labelledby="daftar-dokumen-heading"
+        className="bg-paper py-8 sm:py-10 scroll-mt-20"
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8 flex flex-col gap-6">
+          {activeBanner ? (
+            <div
+              role="status"
+              className="rounded-[20px] bg-paper-card border border-[rgba(11,11,11,0.18)] px-5 py-3.5 flex items-center justify-between gap-4 text-[14px] text-ink"
+            >
+              <span>{activeBanner}</span>
+              <button
+                type="button"
+                onClick={handleDismissBanner}
+                className="min-h-[44px] px-2 text-[14px] font-medium text-accent-ink hover:underline"
               >
-                <span>{bannerMessage}</span>
-                <button
-                  type="button"
-                  onClick={() => setBannerMessage(null)}
-                  className="min-h-[44px] px-2 text-[14px] font-normal text-apple-blue hover:underline"
-                >
-                  Tutup
-                </button>
-              </div>
-            ) : null}
-
-            {activePanel === "dokumen" ? (
-              <DokumenForm
-                key={editingItem ? `edit-${editingItem.id}` : "create"}
-                jenisList={jenisList}
-                editingItem={editingItem}
-                onSuccess={handleDokumenSaved}
-                onCancel={() => {
-                  setActivePanel("none");
-                  setEditingItem(null);
-                }}
-              />
-            ) : null}
-
-            {activePanel === "jenis" ? (
-              <JenisCustomForm
-                onSuccess={handleJenisSaved}
-                onCancel={() => setActivePanel("none")}
-              />
-            ) : null}
-
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <h2
-                  id="daftar-dokumen-heading"
-                  className="font-[family-name:var(--font-display)] text-[28px] sm:text-[36px] leading-[1.08] tracking-[-0.5px] font-semibold text-ink"
-                >
-                  Daftar Dokumen
-                </h2>
-                <p className="mt-1 text-[15px] tracking-[-0.224px] text-slate">
-                  Cari berdasarkan nama atau nomor dokumen, lalu saring menurut status atau jenis.
-                </p>
-              </div>
-              {hasActiveFilter ? (
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="min-h-[44px] w-fit inline-flex items-center text-[14px] font-normal text-apple-blue hover:underline"
-                >
-                  Reset semua filter
-                </button>
-              ) : null}
+                Tutup
+              </button>
             </div>
+          ) : null}
 
-            {/* Search & filters */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="search-dokumen"
-                  className="text-[12px] font-medium tracking-[-0.12px] text-slate pl-2"
-                >
-                  Pencarian
-                </label>
-                <input
-                  id="search-dokumen"
-                  type="search"
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder="Cari nama atau nomor dokumen..."
-                  className="w-full min-h-[44px] bg-gallery-white rounded-[980px] px-5 text-[14px] text-ink border border-steel placeholder:text-slate focus:border-pricing-blue"
-                />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="filter-status"
-                  className="text-[12px] font-medium tracking-[-0.12px] text-slate pl-2"
-                >
-                  Filter Status
-                </label>
-                <select
-                  id="filter-status"
-                  value={statusFilter}
-                  onChange={(e) => {
-                    setStatusFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full min-h-[44px] bg-gallery-white rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-pricing-blue"
-                >
-                  <option value="">Semua Status</option>
-                  <option value="aktif">Aktif</option>
-                  <option value="segera-habis">Segera Habis</option>
-                  <option value="kedaluwarsa">Kedaluwarsa</option>
-                  <option value="seumur-hidup">Seumur Hidup</option>
-                </select>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="filter-jenis"
-                  className="text-[12px] font-medium tracking-[-0.12px] text-slate pl-2"
-                >
-                  Filter Jenis
-                </label>
-                <select
-                  id="filter-jenis"
-                  value={jenisFilter}
-                  onChange={(e) => {
-                    setJenisFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full min-h-[44px] bg-gallery-white rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-pricing-blue"
-                >
-                  <option value="">Semua Jenis</option>
-                  <option value="KTP">KTP</option>
-                  <option value="SIM">SIM</option>
-                  <option value="STNK">STNK</option>
-                  <option value="PASPOR">PASPOR</option>
-                  <option value="CUSTOM">CUSTOM</option>
-                </select>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="sort-dokumen"
-                  className="text-[12px] font-medium tracking-[-0.12px] text-slate pl-2"
-                >
-                  Urutkan
-                </label>
-                <select
-                  id="sort-dokumen"
-                  value={sortOrder}
-                  onChange={(e) => {
-                    setSortOrder(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full min-h-[44px] bg-gallery-white rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-pricing-blue"
-                >
-                  <option value="">Urutan Default</option>
-                  <option value="sisa_hari">Sisa Hari Terdekat</option>
-                  <option value="id:desc">Terbaru Ditambahkan</option>
-                </select>
-              </div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2
+                id="daftar-dokumen-heading"
+                className="font-[family-name:var(--font-display)] text-[22px] sm:text-[28px] leading-[1.12] tracking-[-0.03em] font-semibold text-ink scroll-mt-20"
+              >
+                Daftar Dokumen
+              </h2>
+              <p className="mt-1 text-[14px] text-slate">
+                Cari nama atau nomor dokumen, lalu saring menurut status atau jenis.
+              </p>
             </div>
-
-            <DokumenTable
-              items={items}
-              meta={meta}
-              loading={loadingDocs}
-              error={docsError}
-              hasActiveFilter={hasActiveFilter}
-              onRetry={triggerReloadDocs}
-              onResetFilters={handleResetFilters}
-              onOpenCreate={handleOpenCreateDokumen}
-              onEdit={handleOpenEditDokumen}
-              onDelete={handleDeleteDokumen}
-              onPageChange={(nextPage) => setPage(nextPage)}
-            />
+            {hasActiveFilter ? (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="min-h-[44px] w-fit inline-flex items-center text-[14px] font-medium text-accent-ink hover:underline"
+              >
+                Reset semua filter
+              </button>
+            ) : null}
           </div>
-        </section>
-      </main>
 
-      <footer className="border-t border-hairline-silver bg-studio-mist">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] tracking-[-0.12px] text-slate">
-          <span>DocReminder: Pengingat Masa Berlaku Dokumen Pribadi</span>
-          <span>Data demo lokal (fiktif, tanpa login)</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="search-dokumen"
+                className="text-[11px] uppercase tracking-[0.12em] font-semibold text-slate pl-2"
+              >
+                Pencarian
+              </label>
+              <input
+                id="search-dokumen"
+                type="search"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Cari nama atau nomor..."
+                className="w-full min-h-[44px] bg-paper-card rounded-[980px] px-5 text-[14px] text-ink border border-steel placeholder:text-slate focus:border-ink"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="filter-status"
+                className="text-[11px] uppercase tracking-[0.12em] font-semibold text-slate pl-2"
+              >
+                Filter Status
+              </label>
+              <select
+                id="filter-status"
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full min-h-[44px] bg-paper-card rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-ink"
+              >
+                <option value="">Semua Status</option>
+                <option value="aktif">Aktif</option>
+                <option value="segera-habis">Segera Habis</option>
+                <option value="kedaluwarsa">Kedaluwarsa</option>
+                <option value="seumur-hidup">Seumur Hidup</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="filter-jenis"
+                className="text-[11px] uppercase tracking-[0.12em] font-semibold text-slate pl-2"
+              >
+                Filter Jenis
+              </label>
+              <select
+                id="filter-jenis"
+                value={jenisFilter}
+                onChange={(e) => {
+                  setJenisFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full min-h-[44px] bg-paper-card rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-ink"
+              >
+                <option value="">Semua Jenis</option>
+                <option value="KTP">KTP</option>
+                <option value="SIM">SIM</option>
+                <option value="STNK">STNK</option>
+                <option value="PASPOR">PASPOR</option>
+                <option value="CUSTOM">CUSTOM</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="sort-dokumen"
+                className="text-[11px] uppercase tracking-[0.12em] font-semibold text-slate pl-2"
+              >
+                Urutkan
+              </label>
+              <select
+                id="sort-dokumen"
+                value={sortOrder}
+                onChange={(e) => {
+                  setSortOrder(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full min-h-[44px] bg-paper-card rounded-[980px] px-5 text-[14px] text-ink border border-steel focus:border-ink"
+              >
+                <option value="">Urutan Default</option>
+                <option value="sisa_hari">Sisa Hari Terdekat</option>
+                <option value="id:desc">Terbaru Ditambahkan</option>
+              </select>
+            </div>
+          </div>
+
+          <DokumenTable
+            items={items}
+            meta={meta}
+            loading={loadingDocs}
+            error={docsError}
+            hasActiveFilter={hasActiveFilter}
+            onRetry={triggerReloadDocs}
+            onResetFilters={handleResetFilters}
+            onDelete={handleDeleteDokumen}
+            onPageChange={(nextPage) => setPage(nextPage)}
+          />
         </div>
-      </footer>
-    </div>
+      </section>
+    </>
   );
 }
