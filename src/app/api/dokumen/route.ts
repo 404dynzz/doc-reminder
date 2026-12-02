@@ -10,6 +10,7 @@ import {
 } from "@/lib/dokumen-service";
 import { prisma } from "@/lib/prisma";
 
+// Ambil daftar dokumen dengan filter search/status/jenis, sorting sisa hari, dan pagination
 export async function GET(request: NextRequest) {
   try {
     const query = parseDokumenQueryParams(request.nextUrl.searchParams);
@@ -21,6 +22,7 @@ export async function GET(request: NextRequest) {
       orderBy: { id: "asc" },
     });
 
+    // Hitung sisa hari & status terbaru lewat class OOP sebelum difilter/diurutkan
     const formatted = rows.map(formatDokumenItem);
     const filteredAndSorted = filterDanUrutkanDokumen(formatted, {
       status: query.status,
@@ -34,10 +36,12 @@ export async function GET(request: NextRequest) {
 
     return ok(paginated.data, 200, paginated.meta);
   } catch (error) {
+    // Error DB atau query tidak valid otomatis dipetakan ke 400 / 500 JSON
     return handleApiError(error);
   }
 }
 
+// Tambah dokumen baru; tanggal habis dihitung atau divalidasi oleh subclass OOP
 export async function POST(request: Request) {
   try {
     const body = await parseJsonObject(request);

@@ -52,6 +52,7 @@ const BULAN_ID = [
   "Des",
 ] as const;
 
+// Format tanggal ISO (YYYY-MM-DD) jadi tampilan Indonesia, misal "10 Des 2026"
 export function formatTanggalIndonesia(isoDate: string | null): string {
   if (!isoDate) {
     return "-";
@@ -75,6 +76,7 @@ export function formatTanggalIndonesia(isoDate: string | null): string {
   return `${hari} ${BULAN_ID[bulan - 1]} ${tahun}`;
 }
 
+// Format sisa hari untuk tabel/kartu; kalau seumur hidup (null) tampilkan "-"
 export function formatSisaHariLabel(sisaHari: number | null): string {
   if (sisaHari === null) {
     return "-";
@@ -82,10 +84,7 @@ export function formatSisaHariLabel(sisaHari: number | null): string {
   return `${sisaHari} HARI`;
 }
 
-/**
- * Computes live hybrid expiry preview using the same OOP Dokumen factory
- * used by the backend Route Handlers.
- */
+// Hitung preview tanggal habis secara live di form pakai factory OOP yang sama dengan backend
 export function hitungPreviewTanggalHabis(
   jenisKode: string,
   tanggalTerbitStr: string,

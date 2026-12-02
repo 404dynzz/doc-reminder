@@ -35,6 +35,7 @@ export interface RingkasanDokumen {
 
 const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
+// Tolak ID yang bukan angka bulat positif (misal huruf, 0, atau minus) sebelum query ke Prisma
 export function parsePositiveIntId(rawId: string): number {
   if (!/^\d+$/.test(rawId)) {
     throw new ValidationError("ID harus berupa bilangan bulat positif");
@@ -46,6 +47,7 @@ export function parsePositiveIntId(rawId: string): number {
   return id;
 }
 
+// Cek format YYYY-MM-DD dan pastikan tanggal kalender beneran ada (biar 30 Feb ketolak)
 export function parseDateInput(value: unknown, fieldName: string): Date {
   if (typeof value !== "string" || !value.trim()) {
     throw new ValidationError(`${fieldName} harus berupa tanggal valid (YYYY-MM-DD)`);
@@ -78,6 +80,7 @@ function formatDateIso(date: Date | null): string | null {
   return date ? date.toISOString().slice(0, 10) : null;
 }
 
+// Ubah baris data DB ke format JSON API sekaligus hitung ulang sisa hari & status via class OOP
 export function formatDokumenItem(row: DokumenWithJenis): DokumenResponseItem {
   const dokumenOop = createDokumen(
     row.jenis,
@@ -103,6 +106,7 @@ export function formatDokumenItem(row: DokumenWithJenis): DokumenResponseItem {
   };
 }
 
+// Hitung jumlah dokumen per status untuk 5 kartu ringkasan di dashboard
 export function hitungRingkasanStatus(
   rows: DokumenWithJenis[]
 ): RingkasanDokumen {

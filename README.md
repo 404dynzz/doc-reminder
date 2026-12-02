@@ -46,7 +46,7 @@ Setelah server jalan, buka `http://localhost:3000`.
 ## Tautan
 
 - Repo GitHub: https://github.com/404dynzz/doc-reminder
-- Video demo (Google Drive): *(akan diisi setelah video diunggah)*
+- Video demo (Google Drive): https://drive.google.com/drive/folders/10RbEgiD832iTKriFg87EL9DDBtCxKpim
 
 ## Di luar cakupan saat ini
 

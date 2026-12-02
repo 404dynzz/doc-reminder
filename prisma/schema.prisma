@@ -7,6 +7,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Tabel master jenis dokumen (4 jenis bawaan + jenis custom tambahan)
 model JenisDokumen {
   id               Int       @id @default(autoincrement())
   nama             String    @unique
@@ -20,6 +21,7 @@ model JenisDokumen {
   @@map("jenis_dokumen")
 }
 
+// Tabel utama catatan dokumen pribadi yang berelasi ke jenis_dokumen
 model Dokumen {
   id            Int          @id @default(autoincrement())
   jenisId       Int          @map("jenis_id")

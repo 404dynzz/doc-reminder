@@ -35,6 +35,7 @@ export function ok<T>(data: T, status = 200, meta?: PaginationMeta) {
   return NextResponse.json({ success: true, data }, { status });
 }
 
+// Pastikan body request benar-benar objek JSON (bukan array atau null)
 export async function parseJsonObject(
   request: Request
 ): Promise<Record<string, unknown>> {
@@ -55,6 +56,7 @@ export function fail(code: string, message: string, status: number) {
   );
 }
 
+// Ubah error validasi, 404, atau error database jadi respons JSON rapi (bukan crash)
 export function handleApiError(error: unknown) {
   if (error instanceof ValidationError) {
     return fail(error.code, error.message, error.status);

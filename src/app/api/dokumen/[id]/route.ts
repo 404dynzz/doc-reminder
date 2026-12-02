@@ -12,6 +12,7 @@ import {
 } from "@/lib/dokumen-service";
 import { prisma } from "@/lib/prisma";
 
+// Ambil detail 1 dokumen berdasarkan ID; kalau tidak ketemu lempar 404
 export async function GET(
   _request: NextRequest,
   ctx: RouteContext<"/api/dokumen/[id]">
@@ -35,6 +36,7 @@ export async function GET(
   }
 }
 
+// Ubah data dokumen lalu hitung ulang tanggal habis & status lewat validasi OOP
 export async function PUT(
   request: NextRequest,
   ctx: RouteContext<"/api/dokumen/[id]">
@@ -67,6 +69,7 @@ export async function PUT(
   }
 }
 
+// Hapus dokumen permanen dari database berdasarkan ID
 export async function DELETE(
   _request: NextRequest,
   ctx: RouteContext<"/api/dokumen/[id]">

@@ -13,10 +13,7 @@ export type JenisDokumenKode =
 
 const MS_PER_HARI = 86_400_000;
 
-/**
- * Normalizes a Date to UTC midnight so day-difference checks do not drift
- * across local timezone offsets.
- */
+// Paksa ke jam 00:00 UTC biar hitungan selisih hari tidak meleset karena beda timezone
 function normalisasiTanggalUtc(tanggal: Date): Date {
   if (Number.isNaN(tanggal.getTime())) {
     throw new Error("Format tanggal tidak valid");
@@ -26,9 +23,7 @@ function normalisasiTanggalUtc(tanggal: Date): Date {
   );
 }
 
-/**
- * Adds whole years in UTC and clamps Feb 29 to Feb 28 on non-leap years.
- */
+// Tambah tahun dalam UTC; kalau 29 Feb jatuh di tahun bukan kabisat, mundurkan ke 28 Feb
 function tambahTahunUtc(tanggal: Date, tahun: number): Date {
   const dasar = normalisasiTanggalUtc(tanggal);
   const targetTahun = dasar.getUTCFullYear() + tahun;
@@ -47,9 +42,7 @@ function samaTanggalUtc(a: Date, b: Date): boolean {
   );
 }
 
-/**
- * Abstract base class representing a tracked personal document and its expiry rules.
- */
+// Class induk abstrak untuk semua jenis dokumen beserta aturan masa berlakunya
 export abstract class Dokumen {
   protected tanggalHabis: Date | null = null;
   protected readonly tanggalTerbit: Date | null;
@@ -65,10 +58,7 @@ export abstract class Dokumen {
     this.masaBerlakuTahun = masaBerlakuTahun;
   }
 
-  /**
-   * Initializes protected expiry state from either a validated manual date
-   * or the subclass rule. Called by subclasses after their fields are ready.
-   */
+  // Isi tanggal habis dari input manual (setelah divalidasi) atau hitung otomatis lewat subclass
   protected inisialisasiTanggalHabis(tanggalHabisManual?: Date | null): void {
     if (tanggalHabisManual !== undefined) {
       const kandidat = tanggalHabisManual
@@ -105,10 +95,12 @@ export abstract class Dokumen {
     );
   }
 
+  // Kembalikan salinan Date baru supaya properti protected tanggalHabis tidak bisa diubah dari luar
   getTanggalHabis(): Date | null {
     return this.tanggalHabis ? new Date(this.tanggalHabis.getTime()) : null;
   }
 
+  // Setiap ubah tanggal habis manual wajib lolos validasi aturan subclass dulu
   setTanggalHabis(tanggalHabis: Date | null): void {
     const kandidat = tanggalHabis ? normalisasiTanggalUtc(tanggalHabis) : null;
     if (!this.validasiTanggalHabis(kandidat)) {
@@ -119,6 +111,7 @@ export abstract class Dokumen {
     this.tanggalHabis = kandidat;
   }
 
+  // Hitung selisih hari penuh dari hari ini ke tanggal habis (kalau minus berarti sudah lewat)
   hitungSisaHari(hariIni: Date = new Date()): number | null {
     if (!this.tanggalHabis) {
       return null;
@@ -128,6 +121,7 @@ export abstract class Dokumen {
     return Math.round((target - sekarang) / MS_PER_HARI);
   }
 
+  // Tentukan status pengingat dari sisa hari (maksimal H-30 masuk Segera Habis)
   tentukanStatus(hariIni: Date = new Date()): StatusDokumen {
     const sisaHari = this.hitungSisaHari(hariIni);
     if (sisaHari === null) {
@@ -146,9 +140,7 @@ export abstract class Dokumen {
   abstract validasiTanggalHabis(tanggalHabis: Date | null): boolean;
 }
 
-/**
- * Indonesian identity card (KTP): valid for life with null expiry date.
- */
+// KTP berlaku seumur hidup, jadi tanggal habisnya selalu null
 export class KtpDokumen extends Dokumen {
   constructor(
     tanggalTerbit: Date | null = null,
@@ -167,9 +159,7 @@ export class KtpDokumen extends Dokumen {
   }
 }
 
-/**
- * Driver's license (SIM): valid for 5 years from issue date.
- */
+// SIM berlaku tetap 5 tahun dari tanggal terbit
 export class SimDokumen extends Dokumen {
   private static readonly MASA_BERLAKU = 5;
 
@@ -190,9 +180,7 @@ export class SimDokumen extends Dokumen {
   }
 }
 
-/**
- * Vehicle registration (STNK 5-year plate period): valid for 5 years from issue date.
- */
+// STNK periode plat 5 tahunan berlaku 5 tahun dari tanggal terbit
 export class StnkDokumen extends Dokumen {
   private static readonly MASA_BERLAKU = 5;
 
@@ -213,9 +201,7 @@ export class StnkDokumen extends Dokumen {
   }
 }
 
-/**
- * Passport (PASPOR): valid for 5 or 10 years from issue date.
- */
+// Paspor punya dua pilihan masa berlaku: 5 tahun atau 10 tahun
 export class PasporDokumen extends Dokumen {
   private static readonly PILIHAN_TAHUN = [5, 10];
 
@@ -244,9 +230,7 @@ export class PasporDokumen extends Dokumen {
   }
 }
 
-/**
- * Custom document type driven by configured validity years or lifetime flag.
- */
+// Jenis dokumen custom mengikuti jumlah tahun dari database (atau null kalau seumur hidup)
 export class DokumenUmum extends Dokumen {
   constructor(
     tanggalTerbit: Date | null,
@@ -280,9 +264,7 @@ export class DokumenUmum extends Dokumen {
   }
 }
 
-/**
- * Instantiates the appropriate Dokumen subclass for a document type.
- */
+// Factory untuk membuat instance subclass Dokumen yang sesuai berdasarkan kode jenisnya
 export function createDokumen(
   jenis: string,
   tanggalTerbit: Date | null = null,

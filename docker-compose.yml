@@ -1,4 +1,5 @@
 services:
+  # Service database PostgreSQL 16 dengan volume permanen pgdata
   db:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -10,12 +11,14 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    # Pastikan PostgreSQL benar-benar siap menerima koneksi sebelum app menyala
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-docreminder} -d ${POSTGRES_DB:-docreminder}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
+  # Service aplikasi Next.js di port 3000, menunggu db healthy
   app:
     build: .
     restart: unless-stopped

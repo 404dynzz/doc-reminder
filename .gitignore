@@ -43,3 +43,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# internal docs & editor
+AGENTS.md
+TASK.md
+DocReminder_PRD.md
+design.md
+DESIGN.md
+.vscode/
